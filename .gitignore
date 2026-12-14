@@ -1,0 +1,9 @@
+checks/
+node_modules/
+*.log
+*.wav
+*.pdf
+*.png
+.env*
+.DS_Store
+Thumbs.db

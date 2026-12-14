@@ -1,0 +1,4 @@
+* text=auto eol=lf
+voices.js -diff
+context-voices.js -diff
+dist/ENGLISH92.html -diff

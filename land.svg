@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#104e45"/><stop offset="1" stop-color="#78b99a"/></linearGradient><linearGradient id="mist"><stop stop-color="white" stop-opacity="0"/><stop offset=".42" stop-color="white"/></linearGradient><mask id="fade"><rect width="680" height="300" fill="url(#mist)"/></mask><pattern id="trees" width="43" height="64" patternUnits="userSpaceOnUse"><path fill="#0c453e" d="M0 64l10-48 10 48 10-64 13 64"/></pattern><path id="pine" d="M0 0l-12 34h5l-11 26h6l-11 25h46L12 60h6L7 34h5Z"/></defs>
+<g mask="url(#fade)"><rect width="680" height="300" fill="url(#sky)"/><circle cx="445" cy="130" r="90" fill="#e3f8ac" opacity=".1"/><circle cx="445" cy="130" r="70" fill="#e3f8ac" opacity=".15"/><circle cx="445" cy="130" r="52" fill="#f3f6bb"/>
+<path fill="#a6d6ad" opacity=".55" d="M214 116h166q-4-8-40-7-30-22-62 0zM510 82h170v-9l-58 1q-26-22-60 4z"/>
+<path fill="#53987e" d="M0 207l185-90 50 26 51-20 81 47 63-33 84 29 126-68 40 8v194H0"/>
+<path fill="#287661" d="M0 216l175-57 51 14 91-31 82 45 106-8 100-38 75 13v146H0"/>
+<path fill="#155d50" d="M30 250l198-45 91-35 86 17 66-45 58-26 34 9 56 36 61 12v127H0"/>
+<path fill="#64a577" d="M193 263l132-51 83-26 67-45 54-25 34 9-42 6-28 18-44 42-116 41z"/>
+<path fill="#0b493f" d="M0 197q183-32 365 42l124-38 75-14 116-35v148H0"/>
+<path fill="#99c887" d="M279 300q55-40 161-61t26-36q-70-14 23-44t40-43q58 16-31 47t-3 36q105 14-30 47-90 23-113 54"/>
+<path fill="#073931" d="M0 245q220-33 329 55H0M422 300q117-83 258-97v97"/>
+<g fill="#073931"><use href="#pine" transform="translate(642 109) scale(1.7)"/><use href="#pine" transform="translate(604 155) scale(1.1)"/><use href="#pine" transform="translate(578 196) scale(.7)"/><use href="#pine" transform="translate(249 180) scale(1.1)"/><use href="#pine" transform="translate(277 210) scale(.75)"/></g>
+<path stroke="#fff6cb" stroke-width="3" d="M529 117V47"/><path fill="#bff587" d="M530 47q22-9 46 3l-10 12 9 13q-27-11-45-2"/><text x="540" y="65" fill="#094536" font-family="Arial" font-weight="bold" font-size="17">92</text><path stroke="#103f39" fill="none" stroke-width="2" d="M339 70q8 0 11 6 4-6 11-6m-46 13q6 0 8 4 4-5 8-4m41-31q6 0 8 4 4-5 8-4"/></g></svg>
