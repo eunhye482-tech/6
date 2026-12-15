@@ -1,7 +1,12 @@
 const fs=require('node:fs')
 const read=f=>fs.readFileSync(f,'utf8').trim()
 // Serve the app at the Pages root without blocking on offline audio.
-fs.writeFileSync('index.html',read('english92.html').replace(/<script src="((?:context-)?voices\.js)">/g,'<script defer src="$1">')+'\n')
+function versioned(file){
+ return file+'?v='+require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,10)
+}
+fs.writeFileSync('index.html',read('english92.html')
+ .replace(/<script src="((?:context-)?voices\.js)">/g,'<script defer src="$1">')
+ .replace(/(src|href)="([\w-]+\.(?:css|js))"/g,(_,attr,file)=>attr+'="'+versioned(file)+'"')+'\n')
 const css=read('style.css').replaceAll('land.svg','data:image/svg+xml;base64,'+fs.readFileSync('land.svg').toString('base64'))
 const file=read('english92.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>').replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>\n'+read(f)+'\n</script>')
 fs.mkdirSync('dist',{recursive:true})

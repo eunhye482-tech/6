@@ -68,7 +68,7 @@ function practiceView(){
  const nextText=last?'결과 보기 →':Math.floor(list[index+1]/10)!==a?'다음 · '+areas[Math.floor(list[index+1]/10)]+' →':'다음 문제 →'
  const passage=q.parts.map(([t,k],i)=>{
  const text=html(t).replace(/\[(.*?)\]/g,'<u>$1</u>')
- return k?'<button class="sentence" data-i="'+i+'" aria-expanded="false" onclick="toggleKo(this)">'+text+'</button><span class="korean" hidden>'+html(k)+'</span>':text
+ return k?'<button class="sentence" data-i="'+i+'" aria-expanded="false" onclick="toggleKo(this)">'+text+'</button><span class="korean" hidden>'+directView(t,k)+'</span>':text
  }).join(' ')
  return '<div class="row intro lessonTools">'+btn('← Day '+d+' 목록',"go(\'home\')")+'<b>'+(review?'오답 복습':'Day '+d)+'　'+(index+1)+' / '+list.length+'</b></div>'+bar((index+Number(answered))*100/list.length)+
  '<section class="panel quiz instant"><div class="row"><strong>'+areas[a]+' · '+(id%10+1)+'번</strong><div>'+btn('음성 설정','voiceDialog()')+(q.keyWord?btn('▷ 단어','listenPart(true)'):'')+(q.parts.some(x=>x[1])?btn('▷ 지문','listenPart(false)'):'')+'</div></div><h2>'+html(q.prompt)+'</h2>'+
@@ -91,8 +91,9 @@ function resultView(){
 function reviewOnly(){
  const d=u.selectedDay||1,ids=wrongIds(d),n=sheet(d).size
  return '<section class="panel"><div class="row"><h2>Day '+d+' · '+n+' / 100문항</h2>'+btn('영역 선택',"go('home')")+'</div><p>이 창에서 푼 문항과 오답을 정리합니다. 창을 닫거나 새로고침하기 전에 저장하세요.</p>'+
- (n?'<div class="actions">'+['학습 PDF 저장','단어장','핵심 개념','오답노트','오답 시험지'].map((t,i)=>(i>=3&&!ids.length||i===1&&![...sheet(d).keys()].some(id=>id<20)||i===2&&![...sheet(d).keys()].some(id=>id>=20))?'':btn(t,'downloadPDF('+i+','+d+')',i?'':'primary')).join('')+'</div><small>iPad에서는 PDF를 열고 공유 → 파일에 저장을 선택하세요.</small>':'')+
+ (n?'<div class="actions">'+['학습 PDF 저장','단어장','핵심 개념','오답노트','오답 시험지'].map((t,i)=>(i>=3&&!ids.length||i===1&&![...sheet(d).keys()].some(id=>id<20)||i===2&&![...sheet(d).keys()].some(id=>id>=20))?'':btn(t,'downloadPDF('+i+','+d+')',i?'':'primary')).join('')+'</div><small>자료를 선택하고 준비가 끝나면 PDF 다운로드 또는 공유를 눌러 주세요.</small>':'')+
  '</section><section class="panel"><h2>틀린 문제 '+ids.length+'개</h2>'+(ids.length?btn('오답만 다시 풀기 →','begin(null,wrongIds('+d+'))','primary'):'아직 틀린 문제가 없어요.')+
  ids.map(id=>'<div class="row reviewItem"><span>'+areas[Math.floor(id/10)]+' · '+(id%10+1)+'번</span>'+btn('다시 풀기','begin(null,['+id+'])')+'</div>').join('')+'</section>'
 }
+
 

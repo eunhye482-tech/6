@@ -6,9 +6,9 @@ function encodePages(pages){
  add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
  obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>')
  pages.forEach((bytes,i)=>{
- let id=3+i*3,stream='q 595.28 0 0 841.89 0 0 cm /Img Do Q'
+ if(bytes[0]!==255||bytes[1]!==216)throw Error('페이지 변환 실패');let id=3+i*3,stream='q 595.28 0 0 841.89 0 0 cm /Img Do Q'
  obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Img '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>')
- obj(id+1,'<< /Type /XObject /Subtype /Image /Width 1588 /Height 2246 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>',bytes)
+ obj(id+1,'<< /Type /XObject /Subtype /Image /Width 1191 /Height 1685 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>',bytes)
  obj(id+2,'<< /Length '+stream.length+' >>',enc.encode(stream))
  })
  let off=size;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n')
@@ -18,17 +18,21 @@ function encodePages(pages){
 }
 async function downloadPDF(part,d=1){
  const records=new Map(sheet(d));if(!records.size)return
- notify('PDF를 만들고 있습니다.')
+ if(document.querySelector('.pdfBusy'))return
+ const busy=document.createElement('dialog')
+ busy.className='voiceDialog pdfBusy';busy.textContent='PDF를 만들고 있어요. 잠시만 기다려 주세요.'
+ busy.oncancel=e=>e.preventDefault()
+ document.body.append(busy);busy.showModal()
  try{
- const canvas=document.createElement('canvas');canvas.width=1588;canvas.height=2246
+ const canvas=document.createElement('canvas');canvas.width=1191;canvas.height=1685
  const ctx=canvas.getContext('2d'),pages=[],day=date(),name=u.name
- ctx.scale(2,2)
+ ctx.scale(1.5,1.5)
  let title='',y=0
  const font=(n,b=false)=>ctx.font=(b?'bold ':'')+n+'px "Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif'
  function line(t,h,n=15,b=false,col='#1c322c'){font(n,b);ctx.fillStyle=col;ctx.fillText(t,54,y);y+=h}
  function save(){if(!y)return
  y=1080;line('ENGLISH 92     /     '+dayName(d)+'      •      '+name+'      /      '+day+'                                                '+(pages.length+1),0,13)
- pages.push(Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),c=>c.charCodeAt(0)))}
+ pages.push(Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.86).split(',')[1]),c=>c.charCodeAt(0)))}
  function page(t=title){save();title=t;ctx.fillStyle='#fff';ctx.fillRect(0,0,794,1123);y=70;line(t,44,25,true,'#086353')}
  function wrap(t,n,b){
  font(n,b);let out=[],s=''
@@ -42,8 +46,8 @@ async function downloadPDF(part,d=1){
  y+=space+8;ctx.fillStyle='#cfdbd6';ctx.fillRect(54,y-10,686,1);y+=17
  }
  await workbook(records,d,part,page,block)
- save();let url=URL.createObjectURL(encodePages(pages)),a=document.createElement('a');a.href=url;a.download='ENGLISH92_'+dayName(d).replace(' ','')+'_'+['통합','단어장','개념','오답','시험'][part]+'_'+day+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notify('PDF 생성 완료 · '+pages.length+'쪽')
- }catch(e){notify('PDF 생성 오류 · '+e.message);console.error(e)}
+ save();canvas.width=canvas.height=1;offerPdf(encodePages(pages),'English92_Day'+pad(d)+'_'+['All','Words','Concepts','Mistakes','Test'][part]+'_'+day+'.pdf',pages.length,records,d,part)
+ }catch(e){notify('PDF 생성 오류 · '+e.message);console.error(e)}finally{busy.remove()}
 }
 
 async function workbook(records,d,part,page,block){
@@ -66,7 +70,7 @@ async function workbook(records,d,part,page,block){
  for(const id of selected){
  const a=Math.floor(id/10),q=exercise(d,id),r=records.get(id)
  if(group!==a){group=a;page((part===4?'정답과 해설   ':part===3?'오답노트   ':'')+pad(a+1)+'   '+areas[a])}
- const rows=[q.prompt,...q.parts.flatMap(([s,k])=>k?[s,k]:[s]),'내 선택 '+nums[r.choice]+'     정답 '+nums[q.correct]+' '+q.options[q.correct].text]
+ const rows=[q.prompt,...q.parts.flatMap(([s,k])=>k?[s,...chunksFor(s,k).map(([en,ko])=>en+'  ›  '+ko),...(chunksFor(s,k).length>1?['문맥 풀이    '+k]:[])]:[s]),'내 선택 '+nums[r.choice]+'     정답 '+nums[q.correct]+' '+q.options[q.correct].text]
  if(d===1&&id<20){const w=words[id];rows.push(w[0]+'   /'+w[1]+'/   '+w[2]+'   '+w[3]+'   ·   '+w[4],w[11].replace('___',w[0]),w[12])}
  if(a>=2)rows.push(d===1?focus[a]:q.tip)
  rows.push(...q.options.map((x,i)=>(i===q.correct?'[정답] ':'')+nums[i]+' '+x.text+'   /   '+x.why))
@@ -74,3 +78,6 @@ async function workbook(records,d,part,page,block){
  if(id%4===0)await new Promise(resolve=>setTimeout(resolve,0))
  }
 }
+
+
+

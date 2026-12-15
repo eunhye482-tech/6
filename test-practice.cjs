@@ -31,6 +31,8 @@ await ev(()=>{selectDay(2);begin();for(let i=0;i<100;i++){const q=exercise(2,i);
 assert.equal(await p.locator('.reviewItem').count(),10)
 const dl=p.waitForEvent('download',{timeout:90000})
 await p.getByText('학습 PDF 저장',{exact:true}).click()
+await p.getByText('PDF 다운로드',{exact:true}).click()
+await p.locator('.pdfSave button').first().click()
 await (await dl).saveAs('checks/practice.pdf')
 await p.getByText('영역 선택',{exact:true}).click()
 await p.getByText('영어 음성',{exact:true}).click()
@@ -43,4 +45,5 @@ console.log(await ev(()=>bank.filter(q=>q.i>=50&&q.i<60).map(q=>firstParts(q).le
 console.log('pass')
 }finally{await b.close()}
 })().catch(e=>{console.error(e.message.slice(0,350));process.exitCode=1})
+
 

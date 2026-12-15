@@ -34,3 +34,20 @@
 .voiceDialog select{display:block;width:100%;margin:8px 0 18px}
 .voiceDialog p{line-height:1.7}
 .instant .passage,.instant h2,.instant aside{overflow-wrap:anywhere}
+.pdfSave a{display:inline-block;color:#06574c;border:1px solid #8fbdb3;border-radius:12px;padding:12px 15px;font-weight:700;text-decoration:none}
+.pdfSave a:first-child{background:#087765;color:white}
+.directTitle{display:block;font-size:13px;font-weight:750;color:#006353;margin:8px 0 5px}
+.directPair{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid #d5e6dd;padding:7px 0;font-size:16px;line-height:1.5;align-items:baseline}
+.directPair b{color:#153e34;font-family:Georgia,serif;font-size:18px}
+.directPair span{word-break:keep-all;overflow-wrap:anywhere;color:#233f3a}
+@media(max-width:520px){.directPair{grid-template-columns:1fr;gap:1px}.directPair b{font-size:17px}}
+#printWorkbook{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body:has(#printWorkbook)>:not(#printWorkbook){display:none!important}
+ #printWorkbook{display:block;font:10pt/1.45 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#122d25}
+ #printWorkbook h1,#printWorkbook h2,#printWorkbook h3{font-size:14pt;color:#006450;break-after:avoid}
+ #printWorkbook h2:not(:first-of-type){break-before:page}
+ #printWorkbook section{break-inside:avoid}
+ #printWorkbook p{font:inherit;margin:3pt 0}
+}
