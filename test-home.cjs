@@ -22,6 +22,7 @@ for(let a=0;a<10;a++){
  await p.evaluate(()=>{for(let i=0;i<10;i++){answer(question().correct);next()}go('home')})
 }
 await p.locator('.tile').nth(3).click()
+await p.getByText('10문항 다시 풀기',{exact:true}).click()
 await p.evaluate(()=>{for(let i=0;i<10;i++){answer(question().correct);next()}})
 assert.equal(await p.evaluate(()=>u.page),'roundResult')
 await p.evaluate(()=>go('home'))
@@ -32,5 +33,6 @@ assert.equal(await p.evaluate(()=>u.session.pos),1)
 console.log(await p.evaluate(()=>{for(let i=1;i<100;i++){answer(question().correct);next()}return [u.page,u.logs.length,main().length,done(),document.body.scrollWidth]}))
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
+
 
 

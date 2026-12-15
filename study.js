@@ -5,13 +5,13 @@ function runOf(d,a){
 function regularRun(d,a){
  const s=runOf(d,a)
  if(!s||!['retry','transfer','errors'].includes(s.kind))return s
- const history=a===1?u.contextHistory:a===2?u.logicHistory:u.readHistory
- return [...(history||[])].reverse().find(x=>(a===1?x.d===d:x.day===d&&(x.area??2)===a)&&!['retry','transfer','errors'].includes(x.kind))
+ const history=a===0?u.wordHistory:a===1?u.contextHistory:a===2?u.logicHistory:u.readHistory
+ return [...(history||[])].reverse().find(x=>(a<2?x.d===d:x.day===d&&(x.area??2)===a)&&!['retry','transfer','errors'].includes(x.kind))
 }
 function completed(s){return s?.answers?.length??s?.records?.length??0}
 function sectionCount(d,a){return completed(regularRun(d,a))}
 function enterSection(d,a,flow=false,again=false){
- if(!flow)u.flow=null
+ switchQueue(d)
  const s=runOf(d,a)
  const reset=again||!!s&&s.pos===(s.items?.length??s.order?.length??10)
  if(a===0)return openWords(d,reset)
@@ -19,7 +19,7 @@ function enterSection(d,a,flow=false,again=false){
  return openLogic(d,reset?'repeat':'resume',undefined,a)
 }
 function startWhole(d){
- let flow=u.flow
+ switchQueue(d);let flow=u.flow
  if(!flow||flow.day!==d){
  const list=areas.map((_,i)=>i).filter(a=>sectionCount(d,a)<10)
  flow=u.flow={day:d,list:list.length?list:areas.map((_,i)=>i),repeat:!list.length}
@@ -32,6 +32,7 @@ function advanceWhole(a){
  const flow=u.flow
  if(!flow||flow.day!==u.selectedDay||flow.list[0]!==a)return false
  flow.list.shift();flow.entered=false
+ if(!flow.repeat)flow.list=flow.list.filter(x=>sectionCount(flow.day,x)<10)
  if(flow.list.length)startWhole(flow.day)
  else{u.flow=null;go('review')}
  return true
@@ -44,7 +45,7 @@ function studyReport(d){
  const sets=areas.map((_,a)=>sectionRecords(d,a)),rs=sets.flat(),wrong=rs.filter(miss)
  const seconds=areas.reduce((n,_,a)=>n+(regularRun(d,a)?.seconds||0),0)
  return '<div class="row intro"><h1>Day '+d+' · 학습 결과</h1>'+btn('학습일 선택',"go('home')")+'</div>'+grid([stat('완료 문항',rs.length+' / 100'),stat('첫 시도 정답률',rate(rs)),stat('힌트 후 정답률',rate(wrong,r=>r.ok)),stat('풀이 시간',duration(seconds))],'stats')+
- '<section class="panel"><h2>영역별 첫 시도</h2>'+sets.map((list,a)=>'<div class="break"><span>'+areas[a]+'</span>'+bar(parseInt(rate(list))||0)+'<b>'+rate(list)+'</b>'+btn(list.length===10?'복습':'풀기','enterSection('+d+','+a+')')+'</div>').join('')+'</section>'+
+ '<section class="panel"><h2>영역별 첫 시도</h2>'+sets.map((list,a)=>'<div class="break"><span>'+areas[a]+'</span>'+bar(parseInt(rate(list))||0)+'<b>'+rate(list)+'</b>'+btn(list.length===10?'결과':'풀기','openCard('+d+','+a+')')+'</div>').join('')+'</section>'+
  '<section class="panel"><h2>오답 원인</h2>'+(counts(rs).map(([t,n])=>'<p>'+t+' · '+n+'문항　'+rules[traps.indexOf(t)]+'</p>').join('')||'기록된 오답이 없습니다.')+'</section>'+
  (rs.length===100?'<section class="panel"><h2>Day '+d+' 복습 자료</h2><div class="actions">'+['통합 PDF','단어장','개념 정리','오답노트','복습 시험지'].map((t,i)=>btn(t,'downloadPDF('+i+','+d+')',i?'':'primary')).join('')+'</div></section>':'')+
  '<section class="panel"><h2>학습 및 반복 기록</h2>'+areas.map((title,a)=>{
@@ -57,7 +58,7 @@ function studyReport(d){
  }).join('')+'</section>'
 }
 function showRun(d,a){
- u.flow=null
+ switchQueue(d)
  if(a===0)return openWords(d)
  if(a===1)return openContext(d)
  openLogic(d,'resume',undefined,a)

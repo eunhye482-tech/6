@@ -31,7 +31,7 @@ function dailyContext(){
  }
  return head+'<section class="panel quiz"><div class="row"><strong>'+(s.kind==='errors'?'오답 복습':'문맥 판단')+'　'+(i+1)+' / '+total+'</strong>'+btn('▷ 지문 듣기','speak(currentContext().target.text)')+'</div><h2>밑줄 친 말의 문맥상 의미로 가장 적절한 것은?</h2><div class="passage" lang="en">'+(t.prompt)+'</div>'+hint+
  q.options.map((x,j)=>'<button class="choice '+(r&&j===q.correct?'good':s.wrong.includes(j)?'bad':'')+'" '+(r||s.wrong.includes(j)||s.stage===4&&!s.found?'disabled':'')+' onclick="pickContext('+j+')"><b>'+nums[j]+'</b> '+x.meaning+(r?'<small>'+(j===q.correct?'정답 근거 · '+t.clue+' — '+t.ko:'이 뜻에 맞는 다른 상황 · '+x.clue+'<br>'+x.ko)+'</small>':'')+'</button>').join('')+
- (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+' '+t.meaning+'</strong><p>'+t.ko+'</p>'+(r.wrong.length?'<p>처음 고른 ‘'+q.options[r.wrong[0]].meaning+'’의 단서는 ‘'+q.options[r.wrong[0]].clue+'’입니다. 여기서는 ‘'+t.clue+'’가 판단의 근거입니다.</p>':'')+'</aside>'+btn(i+1===total?'결과 보기 →':'다음 문항 →','nextContext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 확인':'다음 힌트 보기','contextHint()'):'<small>첫 시도 결과가 저장됩니다. 틀리면 힌트를 보고 다시 판단할 수 있습니다.</small>')+'</section>'
+ (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+' '+t.meaning+'</strong><p>'+t.ko+'</p>'+(r.wrong.length?'<p>처음 고른 ‘'+q.options[r.wrong[0]].meaning+'’의 단서는 ‘'+q.options[r.wrong[0]].clue+'’입니다. 여기서는 ‘'+t.clue+'’가 판단의 근거입니다.</p>':'')+'</aside>'+btn(stepLabel(1,i+1===total),'nextContext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 확인':'다음 힌트 보기','contextHint()'):'<small>첫 시도 결과가 저장됩니다. 틀리면 힌트를 보고 다시 판단할 수 있습니다.</small>')+'</section>'
 }
 function chooseEvidence(j){
  let s=contextSession(),q=currentContext()
@@ -66,7 +66,7 @@ function contextFull(d){
 }
 function contextResult(d,s){
  const rs=s.answers,wrong=rs.filter(miss),base=contextFull(d)
- return '<section class="panel quiz"><strong>Day '+d+' · '+(s.kind==='errors'?'오답 복습 ':'')+rs.length+'문항 완료</strong>'+(s.kind==='errors'&&base?'<p>본 학습 '+base.answers.length+'문항 · 첫 시도 '+rate(base.answers)+' · 최종 '+rate(base.answers,x=>x.ok)+'</p>':'')+'<h2>첫 시도 '+rs.filter(r=>r.first).length+' / '+rs.length+'　·　'+rate(rs)+'</h2><p>힌트 후 정답률 '+rate(wrong,r=>r.ok)+'　·　최종 정답률 '+rate(rs,r=>r.ok)+'　·　'+duration(s.seconds)+'</p><div class="actions">'+(wrong.length?btn('오답 '+wrong.length+'개 다시 풀기',"openContext("+d+",'errors')",'primary'):'')+btn('전체 다시 풀기',"openContext("+d+",'all')")+(d<50?btn('Day '+(d+1)+' →','openContext('+(d+1)+')'):'')+'</div><h2>판단 근거 다시 보기</h2>'+rs.map(r=>{
+ return '<section class="panel quiz"><strong>Day '+d+' · '+(s.kind==='errors'?'오답 복습 ':'')+rs.length+'문항 완료</strong>'+(s.kind==='errors'&&base?'<p>본 학습 '+base.answers.length+'문항 · 첫 시도 '+rate(base.answers)+' · 최종 '+rate(base.answers,x=>x.ok)+'</p>':'')+'<h2>첫 시도 '+rs.filter(r=>r.first).length+' / '+rs.length+'　·　'+rate(rs)+'</h2><p>힌트 후 정답률 '+rate(wrong,r=>r.ok)+'　·　최종 정답률 '+rate(rs,r=>r.ok)+'　·　'+duration(s.seconds)+'</p><div class="actions">'+(wrong.length?btn('오답 '+wrong.length+'개 다시 풀기',"openContext("+d+",'errors')",'primary'):'')+btn('전체 다시 풀기',"openContext("+d+",'all')")+(d>1?nextAction(d,1):'')+'</div><h2>판단 근거 다시 보기</h2>'+rs.map(r=>{
  let q=contextItem(d,r.index),t=q.target
  return '<details '+(r.first?'':'open')+'><summary>'+t.word+' · '+t.meaning+'  '+(r.first?'✓':r.ok?'힌트 후 정답':'해설 확인')+'</summary><p>'+t.prompt+'</p><strong>'+t.clue+'</strong> · '+t.ko+(r.wrong.length?'<p>내가 고른 뜻 · '+r.wrong.map(j=>q.options[j].meaning).join(' → ')+'</p>':'')+'</details>'
  }).join('')+'</section>'

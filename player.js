@@ -15,7 +15,7 @@ function offlineVoice(text){
  step=Math.min(8192,Math.max(4,Math.floor(step*scale[n])))
  }
  let source=playing=soundContext.createBufferSource()
- source.buffer=buffer;source.connect(soundContext.destination)
+ source.playbackRate.value=voicePref.speed;source.buffer=buffer;source.connect(soundContext.destination)
  source.onended=()=>{if(playing===source)playing=null}
  source.start()
  return true

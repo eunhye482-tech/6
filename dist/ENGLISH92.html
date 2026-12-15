@@ -16,7 +16,24 @@
 .dayButton.chosen,.dayButton.chosen:hover{background:#087763;color:white;border-color:#087763}.dayBox .allDays{color:#087763;padding:5px 12px;font-size:14px}.dayHeading{flex-wrap:wrap}.dayHeading .lime{background:#087763;color:white}.tiles .tile strong{font-size:13px}.tiles .tile h3{margin:12px 0 5px}.tile.unavailable{background:#edf0ee;color:#76817b;box-shadow:none;transform:none}.unavailable .icon{filter:grayscale(1)}.supplement{background:white;padding:16px;margin:22px 0}.supplement .actions{margin-top:14px}.supplement .planLink{width:auto}.dayBox{margin-top:16px;padding:14px 18px}.dayButtons{margin-top:9px}.dayHeading{margin:18px 0}.tiles .tile{padding:15px}.tiles .tile .row{gap:2px}.tiles .tile .row small{font-size:12px}
 @media(max-width:550px){.dayBox{padding:10px}.tiles .tile{padding:11px}.tiles .tile strong{font-size:11px}.tiles .tile .row small{font-size:11px}.dayHeading .actions button{padding:8px 12px;font-size:14px}.tiles .tile h3{min-height:2.8em}.dayHeading{gap:8px}}
 .passage.kor{font:18px/1.95 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.03em}@media(max-width:550px){.passage.kor{font-size:16px}}
-.passage.reading{font-size:19px;line-height:1.72}.break button{padding:6px;font-size:14px}.quiz .row+button{margin-top:10px}@media(max-width:550px){.passage.reading{font-size:17px}.break button{font-size:12px;padding:4px}}</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go('home')"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#087765"/><path d="M7 10q6 -1 10 3v15q-4-4-10-3M29 10q-6-1-10 3v15q4-4 10-3" fill="white"/><path d="M18 10l6-6" stroke="#bef689" stroke-width="3"/></svg>ENGLISH <strong>92</strong></button><nav id="nav"></nav><button class="user" onclick="go('teacher')" id="user"></button></div></header><main class="wrap" id="app"></main><div id="notice" role="status"></div><script>
+.passage.reading{font-size:19px;line-height:1.72}.break button{padding:6px;font-size:14px}.quiz .row+button{margin-top:10px}@media(max-width:550px){.passage.reading{font-size:17px}.break button{font-size:12px;padding:4px}}
+.studyHero{background:#104e45 url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgMzAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEwNGU0NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc4Yjk5YSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJtaXN0Ij48c3RvcCBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IndoaXRlIi8+PC9saW5lYXJHcmFkaWVudD48bWFzayBpZD0iZmFkZSI+PHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjbWlzdCkiLz48L21hc2s+PHBhdHRlcm4gaWQ9InRyZWVzIiB3aWR0aD0iNDMiIGhlaWdodD0iNjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiMwYzQ1M2UiIGQ9Ik0wIDY0bDEwLTQ4IDEwIDQ4IDEwLTY0IDEzIDY0Ii8+PC9wYXR0ZXJuPjxwYXRoIGlkPSJwaW5lIiBkPSJNMCAwbC0xMiAzNGg1bC0xMSAyNmg2bC0xMSAyNWg0NkwxMiA2MGg2TDcgMzRoNVoiLz48L2RlZnM+CjxnIG1hc2s9InVybCgjZmFkZSkiPjxyZWN0IHdpZHRoPSI2ODAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI3NreSkiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIxMzAiIHI9IjkwIiBmaWxsPSIjZTNmOGFjIiBvcGFjaXR5PSIuMSIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjEzMCIgcj0iNzAiIGZpbGw9IiNlM2Y4YWMiIG9wYWNpdHk9Ii4xNSIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjEzMCIgcj0iNTIiIGZpbGw9IiNmM2Y2YmIiLz4KPHBhdGggZmlsbD0iI2E2ZDZhZCIgb3BhY2l0eT0iLjU1IiBkPSJNMjE0IDExNmgxNjZxLTQtOC00MC03LTMwLTIyLTYyIDB6TTUxMCA4MmgxNzB2LTlsLTU4IDFxLTI2LTIyLTYwIDR6Ii8+CjxwYXRoIGZpbGw9IiM1Mzk4N2UiIGQ9Ik0wIDIwN2wxODUtOTAgNTAgMjYgNTEtMjAgODEgNDcgNjMtMzMgODQgMjkgMTI2LTY4IDQwIDh2MTk0SDAiLz4KPHBhdGggZmlsbD0iIzI4NzY2MSIgZD0iTTAgMjE2bDE3NS01NyA1MSAxNCA5MS0zMSA4MiA0NSAxMDYtOCAxMDAtMzggNzUgMTN2MTQ2SDAiLz4KPHBhdGggZmlsbD0iIzE1NWQ1MCIgZD0iTTMwIDI1MGwxOTgtNDUgOTEtMzUgODYgMTcgNjYtNDUgNTgtMjYgMzQgOSA1NiAzNiA2MSAxMnYxMjdIMCIvPgo8cGF0aCBmaWxsPSIjNjRhNTc3IiBkPSJNMTkzIDI2M2wxMzItNTEgODMtMjYgNjctNDUgNTQtMjUgMzQgOS00MiA2LTI4IDE4LTQ0IDQyLTExNiA0MXoiLz4KPHBhdGggZmlsbD0iIzBiNDkzZiIgZD0iTTAgMTk3cTE4My0zMiAzNjUgNDJsMTI0LTM4IDc1LTE0IDExNi0zNXYxNDhIMCIvPgo8cGF0aCBmaWxsPSIjOTljODg3IiBkPSJNMjc5IDMwMHE1NS00MCAxNjEtNjF0MjYtMzZxLTcwLTE0IDIzLTQ0dDQwLTQzcTU4IDE2LTMxIDQ3dC0zIDM2cTEwNSAxNC0zMCA0Ny05MCAyMy0xMTMgNTQiLz4KPHBhdGggZmlsbD0iIzA3MzkzMSIgZD0iTTAgMjQ1cTIyMC0zMyAzMjkgNTVIME00MjIgMzAwcTExNy04MyAyNTgtOTd2OTciLz4KPGcgZmlsbD0iIzA3MzkzMSI+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQyIDEwOSkgc2NhbGUoMS43KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNCAxNTUpIHNjYWxlKDEuMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzggMTk2KSBzY2FsZSguNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDkgMTgwKSBzY2FsZSgxLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc3IDIxMCkgc2NhbGUoLjc1KSIvPjwvZz4KPHBhdGggc3Ryb2tlPSIjZmZmNmNiIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik01MjkgMTE3VjQ3Ii8+PHBhdGggZmlsbD0iI2JmZjU4NyIgZD0iTTUzMCA0N3EyMi05IDQ2IDNsLTEwIDEyIDkgMTNxLTI3LTExLTQ1LTIiLz48dGV4dCB4PSI1NDAiIHk9IjY1IiBmaWxsPSIjMDk0NTM2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE3Ij45MjwvdGV4dD48cGF0aCBzdHJva2U9IiMxMDNmMzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTMzOSA3MHE4IDAgMTEgNiA0LTYgMTEtNm0tNDYgMTNxNiAwIDggNCA0LTUgOC00bTQxLTMxcTYgMCA4IDQgNC01IDgtNCIvPjwvZz48L3N2Zz4NCg==) no-repeat right bottom/auto 100%;padding:23px 32px;color:white;margin:18px 0}.studyHero strong{color:#cbf9a1;font-size:14px;letter-spacing:.03em}.studyHero h1{font-size:28px;margin:3px 0}.studyHero .actions{margin-top:16px;gap:8px}.studyHero button{color:#153e31}.studyHero .lime{background:#c2f58b;color:#123f31}.tile.here{border:2px solid #09866b;background:#f5fffa}.tile.finished .track i{background:#46957c}.lessonTools{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:840px}.lessonTools button{font-size:14px;padding:7px 12px}.lessonTools button:last-child{margin-left:auto}.lessonTools+.intro{max-width:840px;margin:12px auto}.lessonTools+.intro button{display:none}.lessonTools+.intro+.track{max-width:840px;margin:auto}#previous{width:min(720px,94vw);max-height:82vh;border:0;border-radius:18px;color:#173a32;padding:0 18px 18px}#previous .row{background:white;position:sticky;top:0;padding:16px 0}#previous::backdrop{background:#0f362ea6}.continue{order:-1}.quiz .actions{gap:8px}.quiz .actions button{font-size:15px;padding:10px 14px}.quiz .actions .primary:not(.continue){background:white;border:1px solid #b7d4ca;color:#096550}
+@media(max-width:800px){.studyHero{background-size:auto 70%;background-position:right -50px bottom}.studyHero>div{width:70%}}
+@media(max-width:550px){.studyHero{margin:10px 0;padding:16px;background-size:auto 48%;background-position:right -25px top 4px}.studyHero h1{font-size:19px;max-width:70%;line-height:1.35;margin:6px 0}.studyHero>div{width:100%;font-size:13px}.studyHero strong{font-size:12px}.studyHero .actions button{font-size:14px;padding:9px 12px}.lessonTools{gap:5px}.lessonTools button{padding:8px;font-size:13px}.lessonTools small{font-size:11px}.lessonTools+.intro h2{font-size:17px}.quiz .actions .continue{width:100%;text-align:center}.intro:has(+.tiles) small{display:none}}
+.instant .sentence{display:inline;background:transparent;border:0;padding:2px 0;text-align:left;font:inherit;color:inherit;white-space:normal;border-radius:4px;line-height:1.8;box-shadow:none}
+.instant .sentence:hover,.sentence[aria-expanded=true]{background:#d3f1df;color:#075c4e}
+.korean:not([hidden]){display:block;background:#f0fbf5;color:#07584b;font:500 16px/1.75 system-ui;padding:10px 14px;border-left:3px solid #008671;margin:6px 0}
+.instant .choice small{display:block;margin-top:6px;line-height:1.65;font-size:15px;color:#354f48;font-weight:400}
+.instant .choice:disabled{opacity:1;cursor:default}
+.instant .choice span{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.instant .row,.instant .row>div{display:flex;gap:6px;flex-wrap:wrap}
+#verdict{scroll-margin-top:85px}
+.stepBar{position:sticky;bottom:0;background:white;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:2;justify-content:space-between}
+.reviewItem{padding:12px 0;border-bottom:1px solid #dce5df}
+.voiceDialog{width:min(450px,92vw);padding:24px;border:0;border-radius:18px}
+.voiceDialog select{display:block;width:100%;margin:8px 0 18px}
+.voiceDialog p{line-height:1.7}
+.instant .passage,.instant h2,.instant aside{overflow-wrap:anywhere}</style></head><body><header><div class="wrap bar"><button class="brand" onclick="go('home')"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#087765"/><path d="M7 10q6 -1 10 3v15q-4-4-10-3M29 10q-6-1-10 3v15q4-4 10-3" fill="white"/><path d="M18 10l6-6" stroke="#bef689" stroke-width="3"/></svg>ENGLISH <strong>92</strong></button><nav id="nav"></nav><button class="user" onclick="go('teacher')" id="user"></button></div></header><main class="wrap" id="app"></main><div id="notice" role="status"></div><script>
 const words=`
 compose|kəmˈpoʊz|동|작곡하다|새 곡을 쓰다|compound 악화시키다, 혼합하다|compile 자료를 모으다|comprise 구성하다|compare 비교하다|The director rejected every existing tune. Mina had to ___ an original score for the film.|감독이 기존 곡을 모두 거절해 미나는 영화 음악을 새로 써야 했다.|Instead of arranging an old hymn, we will ___ a lullaby for the newborn.|옛 찬송가를 편곡하는 대신 아기를 위해 자장가를 지을 것이다.
 compound|kəmˈpaʊnd|동|악화시키다|문제를 더 키우다|compose 작곡하다|compensate 보상하다|compress 압축하다|compute 계산하다|The shelter is already short of space. Closing another room would ___ the problem.|보호소에 공간이 부족한데 방을 또 닫으면 문제가 더 커진다.|A second fee would ___ the financial strain on families already in debt.|추가 요금은 이미 빚진 가정의 부담을 가중시킨다.
@@ -1205,7 +1222,7 @@ function dailyContext(){
  }
  return head+'<section class="panel quiz"><div class="row"><strong>'+(s.kind==='errors'?'오답 복습':'문맥 판단')+'　'+(i+1)+' / '+total+'</strong>'+btn('▷ 지문 듣기','speak(currentContext().target.text)')+'</div><h2>밑줄 친 말의 문맥상 의미로 가장 적절한 것은?</h2><div class="passage" lang="en">'+(t.prompt)+'</div>'+hint+
  q.options.map((x,j)=>'<button class="choice '+(r&&j===q.correct?'good':s.wrong.includes(j)?'bad':'')+'" '+(r||s.wrong.includes(j)||s.stage===4&&!s.found?'disabled':'')+' onclick="pickContext('+j+')"><b>'+nums[j]+'</b> '+x.meaning+(r?'<small>'+(j===q.correct?'정답 근거 · '+t.clue+' — '+t.ko:'이 뜻에 맞는 다른 상황 · '+x.clue+'<br>'+x.ko)+'</small>':'')+'</button>').join('')+
- (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+' '+t.meaning+'</strong><p>'+t.ko+'</p>'+(r.wrong.length?'<p>처음 고른 ‘'+q.options[r.wrong[0]].meaning+'’의 단서는 ‘'+q.options[r.wrong[0]].clue+'’입니다. 여기서는 ‘'+t.clue+'’가 판단의 근거입니다.</p>':'')+'</aside>'+btn(i+1===total?'결과 보기 →':'다음 문항 →','nextContext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 확인':'다음 힌트 보기','contextHint()'):'<small>첫 시도 결과가 저장됩니다. 틀리면 힌트를 보고 다시 판단할 수 있습니다.</small>')+'</section>'
+ (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+' '+t.meaning+'</strong><p>'+t.ko+'</p>'+(r.wrong.length?'<p>처음 고른 ‘'+q.options[r.wrong[0]].meaning+'’의 단서는 ‘'+q.options[r.wrong[0]].clue+'’입니다. 여기서는 ‘'+t.clue+'’가 판단의 근거입니다.</p>':'')+'</aside>'+btn(stepLabel(1,i+1===total),'nextContext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 확인':'다음 힌트 보기','contextHint()'):'<small>첫 시도 결과가 저장됩니다. 틀리면 힌트를 보고 다시 판단할 수 있습니다.</small>')+'</section>'
 }
 function chooseEvidence(j){
  let s=contextSession(),q=currentContext()
@@ -1240,7 +1257,7 @@ function contextFull(d){
 }
 function contextResult(d,s){
  const rs=s.answers,wrong=rs.filter(miss),base=contextFull(d)
- return '<section class="panel quiz"><strong>Day '+d+' · '+(s.kind==='errors'?'오답 복습 ':'')+rs.length+'문항 완료</strong>'+(s.kind==='errors'&&base?'<p>본 학습 '+base.answers.length+'문항 · 첫 시도 '+rate(base.answers)+' · 최종 '+rate(base.answers,x=>x.ok)+'</p>':'')+'<h2>첫 시도 '+rs.filter(r=>r.first).length+' / '+rs.length+'　·　'+rate(rs)+'</h2><p>힌트 후 정답률 '+rate(wrong,r=>r.ok)+'　·　최종 정답률 '+rate(rs,r=>r.ok)+'　·　'+duration(s.seconds)+'</p><div class="actions">'+(wrong.length?btn('오답 '+wrong.length+'개 다시 풀기',"openContext("+d+",'errors')",'primary'):'')+btn('전체 다시 풀기',"openContext("+d+",'all')")+(d<50?btn('Day '+(d+1)+' →','openContext('+(d+1)+')'):'')+'</div><h2>판단 근거 다시 보기</h2>'+rs.map(r=>{
+ return '<section class="panel quiz"><strong>Day '+d+' · '+(s.kind==='errors'?'오답 복습 ':'')+rs.length+'문항 완료</strong>'+(s.kind==='errors'&&base?'<p>본 학습 '+base.answers.length+'문항 · 첫 시도 '+rate(base.answers)+' · 최종 '+rate(base.answers,x=>x.ok)+'</p>':'')+'<h2>첫 시도 '+rs.filter(r=>r.first).length+' / '+rs.length+'　·　'+rate(rs)+'</h2><p>힌트 후 정답률 '+rate(wrong,r=>r.ok)+'　·　최종 정답률 '+rate(rs,r=>r.ok)+'　·　'+duration(s.seconds)+'</p><div class="actions">'+(wrong.length?btn('오답 '+wrong.length+'개 다시 풀기',"openContext("+d+",'errors')",'primary'):'')+btn('전체 다시 풀기',"openContext("+d+",'all')")+(d>1?nextAction(d,1):'')+'</div><h2>판단 근거 다시 보기</h2>'+rs.map(r=>{
  let q=contextItem(d,r.index),t=q.target
  return '<details '+(r.first?'':'open')+'><summary>'+t.word+' · '+t.meaning+'  '+(r.first?'✓':r.ok?'힌트 후 정답':'해설 확인')+'</summary><p>'+t.prompt+'</p><strong>'+t.clue+'</strong> · '+t.ko+(r.wrong.length?'<p>내가 고른 뜻 · '+r.wrong.map(j=>q.options[j].meaning).join(' → ')+'</p>':'')+'</details>'
  }).join('')+'</section>'
@@ -1275,7 +1292,7 @@ function offlineVoice(text){
  step=Math.min(8192,Math.max(4,Math.floor(step*scale[n])))
  }
  let source=playing=soundContext.createBufferSource()
- source.buffer=buffer;source.connect(soundContext.destination)
+ source.playbackRate.value=voicePref.speed;source.buffer=buffer;source.connect(soundContext.destination)
  source.onended=()=>{if(playing===source)playing=null}
  source.start()
  return true
@@ -1557,12 +1574,12 @@ function drawPlan(filter){
  $('planRows').innerHTML='<p>'+(d===1&&!s?'compose a song은 곡을 만드는 일이고, compound a problem은 이미 있는 문제를 더 키우는 일입니다.<br>':'')+(s?list.length+'개 검색 결과':(d-1)%10<5?'왼쪽 표현을 익히고 5일 뒤 오른쪽 표현을 복습합니다.':'5일 전에 비교한 표현이 오늘의 중심 어휘입니다.')+'</p><div class="pair"><b>중심 어휘</b><b>비교 어휘</b></div>'+list.map(x=>'<div class="pair"><div><small>'+dayName(x.d)+' · '+pad(x.num)+'</small><b>'+x.target.phrase+'</b>'+x.target.meaning+'</div><div><button onclick="showPlan('+x.link+')">'+dayName(x.link)+' ↗</button><b>'+x.compare.phrase+'</b>'+x.compare.meaning+'</div></div>').join('')+'<div class="row">'+(d>1?btn('← 이전','showPlan('+(d-1)+')'):'')+(d<50?btn('다음 일차 →','showPlan('+(d+1)+')','primary'):'')+'</div>'
 }
 
-function openWords(d,restart=false){u.selectedDay=d;
+function openWords(d,restart=false,order=null){u.selectedDay=d;
  u.wordDays??={};u.wordHistory??=[]
  const old=u.wordDays[d]
  if(!old||restart){
  if(old)u.wordHistory.push({d,...old})
- u.wordDays[d]={answers:[],wrong:[],pos:0,date:date(),seconds:0}
+ u.wordDays[d]={order,kind:order?'errors':'main',answers:[],wrong:[],pos:0,date:date(),seconds:0}
  }
  u.wordDay=d;go('dailyWords')
 }
@@ -1580,30 +1597,30 @@ function wordItem(d,i){
  return {target,compare,options,correct,reverse:(d-1)%10>=5}
 }
 function dailyWords(){
- let d=u.wordDay,s=u.wordDays[d],i=s.pos,rs=s.answers
- let heading='<div class="row intro"><h2>Day '+d+' · '+topic(d)+'</h2>'+btn('일차 선택',"go(\'home\')")+'</div>'+bar(rs.length*10)
- if(i===10)return heading+'<section class="panel quiz"><strong>혼동 어휘 10문항 완료</strong><h2>첫 시도 '+rs.filter(r=>r.first).length+' / 10　·　'+rate(rs)+'</h2><p>다시 생각해 맞힌 문제 '+rs.filter(miss).length+'개　·　'+duration(s.seconds)+'</p><div class="actions">'+(d<50?btn('Day '+(d+1)+' 풀기 →','openWords('+(d+1)+')','primary'):'')+btn('다시 풀기','openWords('+d+',true)')+'</div>'+rs.map((r,j)=>{
- let q=wordItem(d,j)
+ let d=u.wordDay,s=u.wordDays[d],i=s.order?.[s.pos]??s.pos,rs=s.answers,total=sessionLength(s)
+ let heading='<div class="row intro"><h2>Day '+d+' · '+topic(d)+'</h2>'+btn('일차 선택',"go(\'home\')")+'</div>'+bar(rs.length*100/total)
+ if(s.pos===total)return heading+'<section class="panel quiz"><strong>혼동 어휘 '+total+'문항 완료</strong><h2>첫 시도 '+rs.filter(r=>r.first).length+' / '+total+'　·　'+rate(rs)+'</h2><p>다시 생각해 맞힌 문제 '+rs.filter(miss).length+'개　·　'+duration(s.seconds)+'</p><div class="actions">'+(d>1?nextAction(d,0):'')+(rs.some(miss)?btn('오답 다시 풀기','retryWords()'):'')+btn('10문항 다시 풀기','openWords('+d+',true)')+'</div>'+rs.map((r,j)=>{
+ let q=wordItem(d,r.index??j)
  return '<details '+(r.first?'':'open')+'><summary>'+pad(j+1)+' '+q.target.phrase+' · '+(r.first?'정답':'복습')+'</summary><p>'+q.target.meaning+'</p>비교 · '+q.compare.phrase+' — '+q.compare.meaning+'</details>'
  }).join('')+'</section>'
- let q=wordItem(d,i),r=rs[i],wrong=r?r.wrong:s.wrong
+ let q=wordItem(d,i),r=rs[s.pos],wrong=r?r.wrong:s.wrong
  let text=x=>q.reverse?x.phrase:x.meaning
- return heading+'<section class="panel quiz"><div class="row"><strong>혼동 어휘　'+(i+1)+' / 10</strong>'+(!q.reverse||r?btn('▷ 표현 듣기','speak(wordItem('+d+','+i+').target.phrase)'):'')+'</div><h2>'+(q.reverse?'뜻에 맞는 영어 표현을 고르세요.':'영어 표현에 맞는 뜻을 고르세요.')+'</h2><div class="passage">'+(q.reverse?q.target.meaning:q.target.phrase)+'</div>'+
+ return heading+'<section class="panel quiz"><div class="row"><strong>혼동 어휘　'+(s.pos+1)+' / '+total+'</strong>'+(!q.reverse||r?btn('▷ 표현 듣기','speak(wordItem('+d+','+i+').target.phrase)'):'')+'</div><h2>'+(q.reverse?'뜻에 맞는 영어 표현을 고르세요.':'영어 표현에 맞는 뜻을 고르세요.')+'</h2><div class="passage">'+(q.reverse?q.target.meaning:q.target.phrase)+'</div>'+
  (wrong.length&&!r?'<aside role="status">다시 생각해 보세요. '+(q.reverse?'한국어의 핵심 동작과 대상에 맞는 단어 조합을 찾으세요.':'첫 단어만 보지 말고 뒤에 연결된 표현까지 확인하세요.')+'<p>방금 선택한 표현 · '+q.options[wrong.at(-1)].phrase+' — '+q.options[wrong.at(-1)].meaning+'</p></aside>':'')+
  q.options.map((x,j)=>'<button class="choice '+(r&&j===q.correct?'good':wrong.includes(j)?'bad':'')+'" '+(r||wrong.includes(j)?'disabled':'')+' onclick="pickWord('+j+')"><b>'+nums[j]+'</b> '+text(x)+(r?'<small>'+(q.reverse?x.meaning:x.phrase)+'</small>':'')+'</button>').join('')+
- (r?'<aside><strong>'+(r.first?'첫 시도 정답':'다시 풀어 정답')+'</strong><p>'+q.target.phrase+' — '+q.target.meaning+'</p>비교 · '+q.compare.phrase+' — '+q.compare.meaning+'</aside>'+btn(i===9?'결과 보기 →':'다음 문항 →','nextWord()','primary next'):'')+'</section>'
+ (r?'<aside><strong>'+(r.first?'첫 시도 정답':'다시 풀어 정답')+'</strong><p>'+q.target.phrase+' — '+q.target.meaning+'</p>비교 · '+q.compare.phrase+' — '+q.compare.meaning+'</aside>'+btn(stepLabel(0,s.pos+1===total),'nextWord()','primary next'):'')+'</section>'
 }
 function pickWord(j){
  let d=u.wordDay,s=u.wordDays[d]
  if(s.answers[s.pos]||s.wrong.includes(j))return
- if(j===wordItem(d,s.pos).correct){
- s.answers.push({first:!s.wrong.length,wrong:s.wrong,day:date()});s.wrong=[]
+ if(j===wordItem(d,s.order?.[s.pos]??s.pos).correct){
+ s.answers.push({index:s.order?.[s.pos]??s.pos,first:!s.wrong.length,wrong:s.wrong,day:date()});s.wrong=[]
  }else s.wrong.push(j)
  render()
  document.querySelector('.next')?.scrollIntoView({block:'nearest'})
 }
 function nextWord(){
- let s=u.wordDays[u.wordDay];if(s.answers[s.pos]){s.pos++;if(s.pos===10&&advanceWhole(0))return;render()}
+ let s=u.wordDays[u.wordDay];if(s.answers[s.pos]){s.pos++;if(s.pos===sessionLength(s)&&advanceWhole(0))return;render()}
 }
 function dailyReport(){
  let entries=[...(u.wordHistory||[]),...Object.entries(u.wordDays||{}).map(([d,s])=>({d,...s}))]
@@ -2280,13 +2297,13 @@ function runOf(d,a){
 function regularRun(d,a){
  const s=runOf(d,a)
  if(!s||!['retry','transfer','errors'].includes(s.kind))return s
- const history=a===1?u.contextHistory:a===2?u.logicHistory:u.readHistory
- return [...(history||[])].reverse().find(x=>(a===1?x.d===d:x.day===d&&(x.area??2)===a)&&!['retry','transfer','errors'].includes(x.kind))
+ const history=a===0?u.wordHistory:a===1?u.contextHistory:a===2?u.logicHistory:u.readHistory
+ return [...(history||[])].reverse().find(x=>(a<2?x.d===d:x.day===d&&(x.area??2)===a)&&!['retry','transfer','errors'].includes(x.kind))
 }
 function completed(s){return s?.answers?.length??s?.records?.length??0}
 function sectionCount(d,a){return completed(regularRun(d,a))}
 function enterSection(d,a,flow=false,again=false){
- if(!flow)u.flow=null
+ switchQueue(d)
  const s=runOf(d,a)
  const reset=again||!!s&&s.pos===(s.items?.length??s.order?.length??10)
  if(a===0)return openWords(d,reset)
@@ -2294,7 +2311,7 @@ function enterSection(d,a,flow=false,again=false){
  return openLogic(d,reset?'repeat':'resume',undefined,a)
 }
 function startWhole(d){
- let flow=u.flow
+ switchQueue(d);let flow=u.flow
  if(!flow||flow.day!==d){
  const list=areas.map((_,i)=>i).filter(a=>sectionCount(d,a)<10)
  flow=u.flow={day:d,list:list.length?list:areas.map((_,i)=>i),repeat:!list.length}
@@ -2307,6 +2324,7 @@ function advanceWhole(a){
  const flow=u.flow
  if(!flow||flow.day!==u.selectedDay||flow.list[0]!==a)return false
  flow.list.shift();flow.entered=false
+ if(!flow.repeat)flow.list=flow.list.filter(x=>sectionCount(flow.day,x)<10)
  if(flow.list.length)startWhole(flow.day)
  else{u.flow=null;go('review')}
  return true
@@ -2319,7 +2337,7 @@ function studyReport(d){
  const sets=areas.map((_,a)=>sectionRecords(d,a)),rs=sets.flat(),wrong=rs.filter(miss)
  const seconds=areas.reduce((n,_,a)=>n+(regularRun(d,a)?.seconds||0),0)
  return '<div class="row intro"><h1>Day '+d+' · 학습 결과</h1>'+btn('학습일 선택',"go('home')")+'</div>'+grid([stat('완료 문항',rs.length+' / 100'),stat('첫 시도 정답률',rate(rs)),stat('힌트 후 정답률',rate(wrong,r=>r.ok)),stat('풀이 시간',duration(seconds))],'stats')+
- '<section class="panel"><h2>영역별 첫 시도</h2>'+sets.map((list,a)=>'<div class="break"><span>'+areas[a]+'</span>'+bar(parseInt(rate(list))||0)+'<b>'+rate(list)+'</b>'+btn(list.length===10?'복습':'풀기','enterSection('+d+','+a+')')+'</div>').join('')+'</section>'+
+ '<section class="panel"><h2>영역별 첫 시도</h2>'+sets.map((list,a)=>'<div class="break"><span>'+areas[a]+'</span>'+bar(parseInt(rate(list))||0)+'<b>'+rate(list)+'</b>'+btn(list.length===10?'결과':'풀기','openCard('+d+','+a+')')+'</div>').join('')+'</section>'+
  '<section class="panel"><h2>오답 원인</h2>'+(counts(rs).map(([t,n])=>'<p>'+t+' · '+n+'문항　'+rules[traps.indexOf(t)]+'</p>').join('')||'기록된 오답이 없습니다.')+'</section>'+
  (rs.length===100?'<section class="panel"><h2>Day '+d+' 복습 자료</h2><div class="actions">'+['통합 PDF','단어장','개념 정리','오답노트','복습 시험지'].map((t,i)=>btn(t,'downloadPDF('+i+','+d+')',i?'':'primary')).join('')+'</div></section>':'')+
  '<section class="panel"><h2>학습 및 반복 기록</h2>'+areas.map((title,a)=>{
@@ -2332,7 +2350,7 @@ function studyReport(d){
  }).join('')+'</section>'
 }
 function showRun(d,a){
- u.flow=null
+ switchQueue(d)
  if(a===0)return openWords(d)
  if(a===1)return openContext(d)
  openLogic(d,'resume',undefined,a)
@@ -2472,7 +2490,7 @@ function dailyLogic(){
  }
  return head+'<section class="panel quiz"><div class="row"><strong>'+logicLabels[s.kind]+'　'+(i+1)+' / '+n+'</strong><small>'+q.name+'</small></div>'+(s.area>2?btn('▷ 지문 듣기','speak(lQuestion().lines.filter(t=>!t.startsWith(\'선택지\')).join(\' \'))'):'')+'<h2>'+q.prompt+'</h2><div class="passage '+(s.area>2?'reading':'kor')+'">'+q.lines.map((l,j)=>r&&j===q.key?'<u>'+l+'</u>':l).join(' ')+'</div>'+hint+
  q.options.map(({text,why,code},j)=>'<button class="choice '+(r&&j===q.correct?'good':s.wrong.includes(j)?'bad':'')+'" '+(r||s.wrong.includes(j)||s.stage===4&&!found?'disabled':'')+' onclick="logicSelect('+j+')"><b>'+nums[j]+'</b> '+text+(r?'<small>'+(j===q.correct?'정답 근거':traps[code])+' · '+why+'</small>':'')+'</button>').join('')+
- (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+'　'+ (q.skill||logicSkills[q.k])+'</strong><p>'+q.options[q.correct].why+'</p>'+(r.wrong.length?'처음 고른 '+nums[r.wrong[0]]+' · '+q.options[r.wrong[0]].why:'')+'</aside>'+btn(i+1===n?'결과 보기 →':'다음 문항 →','logicNext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 보기':'다음 힌트 보기','logicHint()'):'<small>글에서 확인할 수 있는 범위와 선택지의 범위를 비교하세요.</small>')+'</section>'
+ (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+'　'+ (q.skill||logicSkills[q.k])+'</strong><p>'+q.options[q.correct].why+'</p>'+(r.wrong.length?'처음 고른 '+nums[r.wrong[0]]+' · '+q.options[r.wrong[0]].why:'')+'</aside>'+btn(stepLabel(s.area??2,i+1===n),'logicNext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 보기':'다음 힌트 보기','logicHint()'):'<small>글에서 확인할 수 있는 범위와 선택지의 범위를 비교하세요.</small>')+'</section>'
 }
 function logicDetails(s){
  return s.records.map((r,i)=>{
@@ -2483,7 +2501,7 @@ function logicDetails(s){
 function logicResult(s){
  let rs=s.records,m=rs.filter(miss),base=s.area>2?regularRun(s.day,s.area):logicBase(s.day)
  return '<section class="panel quiz"><strong>'+logicLabels[s.kind]+' · '+rs.length+'문항 완료</strong><h2>첫 시도 '+rate(rs)+'　최종 '+rate(rs,r=>r.ok)+'</h2><p>힌트 후 정답률 '+rate(m,r=>r.ok)+'　·　'+duration(s.seconds)+'</p>'+(base&&base!==s?'<p>최초 학습 첫 시도 '+rate(base.records)+'</p>':'')+
- '<div class="actions">'+(m.length?btn('오답 다시 풀기',"logicRedo('retry')")+btn('6단계 · 다른 지문으로 재평가',"logicRedo('transfer')",'primary'):'')+btn('10문항 다시 풀기',"openLogic("+s.day+",'repeat',undefined,"+(s.area??2)+")")+(s.day<50?btn('다음 날 →','openLogic('+(s.day+1)+',undefined,undefined,'+(s.area??2)+')'):'')+'</div>'+(m.length?'<p>재평가는 다른 학습일에서 같은 논리 유형의 문제를 가져옵니다. 해당 날짜의 진도는 바뀌지 않습니다.</p>':'')+'<h2>선택지 판단 기록</h2>'+logicDetails(s)+'</section>'
+ '<div class="actions">'+(m.length?btn('오답 다시 풀기',"logicRedo('retry')")+btn('6단계 · 다른 지문으로 재평가',"logicRedo('transfer')",'primary'):'')+btn('10문항 다시 풀기',"openLogic("+s.day+",'repeat',undefined,"+(s.area??2)+")")+nextAction(s.day,s.area??2)+'</div>'+(m.length?'<p>재평가는 다른 학습일에서 같은 논리 유형의 문제를 가져옵니다. 해당 날짜의 진도는 바뀌지 않습니다.</p>':'')+'<h2>선택지 판단 기록</h2>'+logicDetails(s)+'</section>'
 }
 function logicReport(){
  let entries=[...(u.logicHistory||[]),...Object.values(u.logicDays||{})]
@@ -2495,7 +2513,7 @@ setInterval(()=>{
  if(document.hidden||u.page!=='dailyLogic'||Date.now()-awake>90000)return
  let s=lSession();if(s.pos<s.items.length){s.seconds++;storage.write()}
 },1000)
-</script></script><script>
+</script><script>
 function selectDay(d){u.selectedDay=d;go('home')}
 function dayPicker(){
  const d=u.selectedDay||1,group=Math.floor((d-1)/10)
@@ -2507,28 +2525,7 @@ function expandDays(el){
  buttons.forEach((x,i)=>x.hidden=!expand&&Math.floor(i/10)!==Math.floor(((u.selectedDay||1)-1)/10))
  el.textContent=expand?'접기 ▴':'50일 전체 보기 ▾'
 }
-function home(){
- const d=u.selectedDay||1,first=d===1,rs=main(),available=10
- const counts=areas.map((_,a)=>first?rs.filter(r=>bank[r.i].a===a).length:sectionCount(d,a))
- const n=counts.reduce((a,b)=>a+b,0)
- let actions=first?btn(u.session?'이어서 풀기 →':done()?'100문항 다시 풀기 →':n?'남은 문항 풀기 →':'100문항 시작 →',u.session?"go('quiz')":done()?'repeatDay()':'start()','primary lime'):btn(u.flow?.day===d?'이어서 풀기 →':n===100?'100문항 다시 풀기 →':n?'남은 문항 풀기 →':'100문항 시작 →','startWhole('+d+')','primary lime')
- if(n)actions+=btn('학습 결과',"go('review')")
- if(first&&n&&!(u.session?.mode==='repeat'&&u.session.scope==='all')&&(!done()||u.session))actions+=btn(u.savedRuns?.repeatall?'100문항 반복 이어 풀기':'100문항 다시 풀기','repeatDay()')
- const cards=areas.map((name,a)=>{
- const count=counts[a],ready=a<available
- const active=first&&u.session?.scope===a&&['main','repeat'].includes(u.session.mode)
- const action=first?'openArea('+a+')':'enterSection('+d+','+a+')'
- let badge=active?'이어서 풀기':count===10?'다시 풀기':count?'이어서 풀기':'풀기'
- let body='<div class="row">'+icon(a)+'<small>'+pad(a+1)+'</small></div><h3>'+name+'</h3>'+(ready?bar(count*10)+'<div class="row"><small>'+count+' / 10문항</small><strong>'+badge+' →</strong></div>':'<small>문항 준비 전</small>')
- return ready?btn(body,action,'tile'):'<div class="tile unavailable">'+body+'</div>'
- })
- return dayPicker()+'<div class="row intro dayHeading"><div><h1>Day '+d+' 학습</h1><small>'+available+'개 영역 · 각 10문항　|　'+n+' / '+available*10+'문항 완료</small></div><div class="actions">'+actions+'</div></div>'+
- 
- grid(cards,'tiles')+(first?'<section class="summary"><div><b>Day 1 진도　'+n+'%</b>'+bar(n)+'</div>'+stat('학습 시간',duration(total()))+stat('첫 시도 정답률',rate(rs))+stat('모의고사 목표',u.scores.at(-1).score+' → 92점')+'</section>':'')+
- (due().length?btn('오늘 복습할 항목 '+due().length+'개 →',"go('review')",'primary'):'')+
- '<details class="supplement"><summary>추가 연습 및 혼동 어휘 배치표</summary><div class="actions">'+(first?btn('Day 1 어휘 표현 연습','openExtra(1,0)')+btn('Day 1 다의어 연습','openExtra(1,1)'):'')+btn('혼동 어휘 배치표','showPlan()','planLink')+'</div></details><footer>진도는 이 브라우저에 자동 저장됩니다.</footer>'
-}
-function openExtra(d,a){u.flow=null;
+function openExtra(d,a){switchQueue(d);
  if(a===2){const s=u.logicDays?.[d];return openLogic(d,s&&s.pos===s.items.length?"repeat":"resume")}
  if(a===0)return openWords(d,u.wordDays?.[d]?.pos===10)
  const s=u.contextDays?.[d]
@@ -2572,25 +2569,607 @@ function openArea(a){
 }
 function roundResult(){
  const rs=u.logs.filter(r=>r.round===u.lastRound),a=rs.length===100?null:bank[rs[0].i].a
- return '<section class="panel quiz"><strong>Day 1 · 다시 풀기 완료</strong><h2>'+(a===null?'전체 영역':areas[a])+' · '+rs.length+'문항</h2><p>첫 시도 '+rate(rs)+'　최종 '+rate(rs,r=>r.ok)+'</p><p>처음 푼 결과는 그대로 보관됩니다.</p><div class="actions">'+btn('Day 1 영역 선택',"go('home')",'primary')+btn('한 번 더 풀기','repeatDay('+a+')')+'</div></section>'
+ return '<section class="panel quiz"><strong>Day 1 · 다시 풀기 완료</strong><h2>'+(a===null?'전체 영역':areas[a])+' · '+rs.length+'문항</h2><p>첫 시도 '+rate(rs)+'　최종 '+rate(rs,r=>r.ok)+'</p><p>처음 푼 결과는 그대로 보관됩니다.</p><div class="actions">'+(a===null?'':nextAction(1,a))+btn('Day 1 영역 선택',"go('home')",'primary')+btn('한 번 더 풀기','repeatDay('+a+')')+'</div></section>'
+}
+</script><script>
+// Keep the selected day's queue separate from temporary practice in another area.
+function switchQueue(d){
+ u.queues??={}
+ if(u.flow&&u.flow.day!==d){u.queues[u.flow.day]=u.flow;u.flow=null}
+ if(!u.flow&&u.queues[d]){u.flow=u.queues[d];delete u.queues[d]}
+}
+function dayCounts(d){
+ if(d===1){
+ const totals=Array(10).fill(0)
+ for(let r of main())totals[bank[r.i].a]++
+ return totals
+ }
+ return areas.map((_,a)=>sectionCount(d,a))
+}
+function sessionLength(s){return s?.items?.length??s?.order?.length??10}
+function dayOneRun(a){
+ const matches=s=>s?.items?.[s.pos]&&bank[s.items[s.pos].i].a===a
+ if(matches(u.session))return {s:u.session,key:null}
+ for(let [key,run] of Object.entries(u.savedRuns||{}))if(matches(run.session))return {s:run.session,key}
+ return null
+}
+function checkpoint(d,a){
+ if(d===1){
+ const r=dayOneRun(a),s=r?.s
+ if(!s){
+ const draft=Object.values(u.drafts||{}).find(x=>bank[x.items[x.pos].i].a===a)
+ return draft?{index:draft.items[0].i%10,size:10,stage:draft.stage}:null
+ }
+ const full=['main','repeat'].includes(s.mode)
+ return {index:full?bank[s.items[s.pos].i].i%10:s.pos,size:full?10:s.items.length,stage:s.stage,answered:!!s.result,mode:s.mode}
+ }
+ const s=runOf(d,a)
+ if(!s||s.pos>=sessionLength(s))return null
+ return {index:s.pos,size:sessionLength(s),answered:completed(s)>s.pos,stage:s.stage||s.wrong?.length,mode:s.kind}
+}
+function openCard(d,a){
+ if(d===1){
+ const r=dayOneRun(a)
+ if(r)return r.key===null?go('quiz'):useRun(r.key)
+ if(main().filter(t=>bank[t.i].a===a).length===10)return dayOneResult(a)
+ return openArea(a)
+ }
+ const s=runOf(d,a)
+ if(s)return showRun(d,a)
+ enterSection(d,a)
+}
+function nextArea(d,a){
+ const counts=dayCounts(d)
+ for(let i=1;i<=10;i++){
+ const x=(a+i)%10
+ if(counts[x]<10||checkpoint(d,x))return x
+ }
+ return -1
+}
+function nextAction(d,a){
+ let x=nextArea(d,a)
+ if(x<0)return btn('오늘의 결과 보기 →',"go('review')",'primary continue')
+ return btn('다음 · '+areas[x]+' →','openCard('+d+','+x+')','primary continue')
+}
+function dayOneResult(a){u.finishedArea=a;go('areaResult')}
+function areaResult(){
+ const a=u.finishedArea,rs=main().filter(r=>bank[r.i].a===a),bad=rs.filter(miss)
+ return '<section class="panel quiz"><strong>Day 1 · '+areas[a]+' 완료</strong><h2>첫 시도 '+rate(rs)+'　최종 '+rate(rs,r=>r.ok)+'</h2><div class="actions">'+nextAction(1,a)+(bad.length?btn('오답 '+bad.length+'개 다시 풀기','retryFirst('+a+')'):'')+btn('10문항 다시 풀기','repeatDay('+a+')')+btn('영역 선택',"go(\'home\')")+'</div>'+rs.map((r,i)=>firstDetails(r,i)).join('')+'</section>'
+}
+function retryFirst(a){
+ const items=main().filter(r=>bank[r.i].a===a&&!r.first).map(r=>({i:r.i}))
+ if(!items.length)return
+ saveRun();u.runKey='retryArea'+a;launch(items,'retry');u.session.originArea=a;storage.write()
+}
+function firstDetails(r,j){
+ const q=make(r.i,r.v||0)
+ return '<details><summary>'+pad(j+1)+' · '+q.key+'　'+(r.first?'첫 시도 정답':'복습')+'</summary><p>'+q.p+'</p><p>내 선택 '+r.tries.map(t=>nums[t]).join(' → ')+'　정답 '+nums[q.correct]+' '+q.opts[q.correct][0]+'</p>'+q.why+'</details>'
+}
+function activeLesson(){
+ if(u.page==='quiz'&&u.session)return {d:1,a:question().a,s:u.session}
+ if(u.page==='dailyWords')return {d:u.wordDay,a:0,s:u.wordDays[u.wordDay]}
+ if(u.page==='dailyContext')return {d:u.contextDay,a:1,s:contextSession()}
+ if(u.page==='dailyLogic')return {d:u.selectedDay,a:u.activeArea??2,s:lSession()}
+}
+function rememberLesson(){
+ const step=activeLesson()
+ if(!step)return
+ const {d,a,s}=step
+ u.lastAreas??={}
+ if(s.pos<sessionLength(s))u.lastAreas[d]=a
+ else if(u.lastAreas[d]===a)delete u.lastAreas[d]
+}
+function backToDay(){
+ const step=activeLesson()
+ if(step)u.selectedDay=step.d
+ go('home')
+}
+function lessonHeader(){
+ const info=activeLesson()
+ if(!info)return ''
+ const {s,a,d}=info
+ let size=sessionLength(s)
+ if(s.pos===size)return ''
+ let saved=u.page==='quiz'?s.pos:completed(s)
+ return '<div class="lessonTools">'+btn('‹ Day '+d+' 영역','backToDay()')+'<small>진도 자동 저장</small>'+(saved?btn('이전 풀이 '+saved,'showPrevious()'):'')+'</div>'
+}
+function showPrevious(){
+ const {s,a,d}=activeLesson()
+ let content=''
+ if(u.page==='quiz'){
+ let records=s.items.slice(0,s.pos).map(it=>u.logs.findLast(r=>r.i===it.i&&r.mode===s.mode&&(r.v||0)===(it.v||0))).filter(Boolean)
+ content=records.map(firstDetails).join('')
+ }else if(a>=2)content=logicDetails(s)
+ else content=s.answers.map((r,i)=>{
+ const q=pageQuestion(d,a,r.index??i)
+ return '<details><summary>'+pad(i+1)+' · '+q.prompt+'</summary><p>'+q.lines.join(' ')+'</p>정답 '+nums[q.correct]+' '+q.options[q.correct].text+'<p>'+q.options[q.correct].why+'</p></details>'
+ }).join('')
+ let box=$('previous')
+ if(!box){box=document.createElement('dialog');box.id='previous';document.body.append(box)}
+ box.innerHTML='<div class="row"><h2>이전 풀이</h2>'+btn('문제로 돌아가기',"this.closest('dialog').close()",'primary')+'</div>'+content
+ box.showModal();let last=box.querySelector('details:last-child');if(last){last.open=true;last.scrollIntoView({block:'nearest'})}
+}
+function home(){
+ const d=u.selectedDay||1,counts=dayCounts(d),n=counts.reduce((a,b)=>a+b,0)
+ switchQueue(d)
+ let resume=u.lastAreas?.[d]
+ if(resume==null||!checkpoint(d,resume))resume=areas.findIndex((_,a)=>checkpoint(d,a))
+ const point=resume>=0?checkpoint(d,resume):null
+ const carry=d>1&&u.flow?.day===d
+ const title=point?areas[resume]:n===100?'오늘의 학습 완료':n?'남은 학습을 이어가세요':'오늘의 영어 훈련'
+ const sub=point?(point.index+1)+' / '+point.size+'문항 · '+(point.answered?'해설 확인 중':point.stage?'힌트 사용 중':'풀이 중'):'10개 영역 · 각 10문항'
+ const play=d===1?(done()?'repeatDay()':'start()'):'startWhole('+d+')'
+ const primary=point?'openCard('+d+','+resume+')':play
+ let controls=btn((point?'이어서 풀기':n===100?'100문항 다시 풀기':n?'남은 문항 풀기':'100문항 시작')+' →',primary,'primary lime')
+ if(point&&carry&&u.flow.list[0]!==resume)controls+=btn('연속 학습 복귀',play)
+ if(n)controls+=btn('학습 결과',"go('review')")
+ const cards=areas.map((title,a)=>{
+ const c=counts[a],p=checkpoint(d,a),isHere=resume===a
+ return btn('<div class="row">'+icon(a)+'<small>'+pad(a+1)+'</small></div><h3>'+title+'</h3>'+bar(10*c)+'<div class="row"><small>'+c+' / 10문항</small><strong>'+(p?'이어 풀기':c===10?'결과·복습':'풀기')+' →</strong></div>','openCard('+d+','+a+')','tile'+(isHere?' here':'')+(c===10?' finished':''))
+ })
+ return dayPicker()+'<section class="studyHero"><div><strong>DAY '+pad(d)+'　·　'+n+' / 100문항</strong><h1>'+title+'</h1><div>'+sub+'</div><div class="actions">'+controls+'</div></div></section><div class="row intro"><h2>영역별 학습</h2><small>완료한 영역은 결과에서 다시 풀 수 있어요</small></div>'+grid(cards,'tiles')+
+ (d===1&&due().length?btn('오늘 복습할 항목 '+due().length+'개 →',"go('review')",'primary'):'')+
+ '<details class="supplement"><summary>추가 연습 및 혼동 어휘 배치표</summary><div class="actions">'+(d===1?btn('Day 1 어휘 표현 연습','openExtra(1,0)')+btn('Day 1 다의어 연습','openExtra(1,1)'):'')+btn('혼동 어휘 배치표','showPlan()','planLink')+'</div></details><footer>이 브라우저에 자동 저장됩니다.</footer>'
+}
+function retryWords(){
+ const d=u.wordDay,s=u.wordDays[d]
+ const order=s.answers.map((r,i)=>r.first?-1:r.index??i).filter(i=>i>=0)
+ if(order.length)openWords(d,true,order)
+}
+function stepLabel(a,last){
+ if(!last)return '다음 문항 →'
+ const flow=u.flow
+ if(flow?.day!==u.selectedDay||flow.list[0]!==a)return '결과 보기 →'
+ const x=flow.list.slice(1).find(i=>flow.repeat||sectionCount(flow.day,i)<10)
+ return x===undefined?'오늘의 결과 보기 →':'다음 · '+areas[x]+' →'
+}
+function syncBack(page){
+ try{
+ const root=page==='home'
+ if(!root&&window.history.state?.lessonRoot)window.history.pushState({lessonView:true},'')
+ else if(root&&!window.history.state)window.history.replaceState({lessonRoot:true},'')
+ }catch{}
+}
+addEventListener('DOMContentLoaded',()=>{
+if(u.page==='home')syncBack('home')
+else if(!window.history.state){syncBack('home');syncBack(u.page)}
+})
+addEventListener('popstate',()=>{
+ if(u.page!=='home')backToDay()
+})
+</script><script>
+const caseKorean=`
+제목만으로 줄거리를 알기 어려워 독자들이 책을 지나치곤 한다.|방문자가 표지를 읽을 수 있어야 한다|신간 증가|한 표지는 잠긴 방을 언급하면서 안에 무엇이 있는지는 밝히지 않았다.
+과일나무의 꽃이 지면 곤충에게는 근처의 다른 먹이가 필요하다.|꽃이 제때 피어야 한다|따뜻해진 봄 날씨|마지막 사과꽃이 질 때 첫 꽃이 피었다.
+손가락 움직임에 집중하면 작은 빠르기 변화를 듣기 어렵다.|학생들이 자신의 연주를 다시 들어야 한다|추가 리듬 수업|연습 때 짧게 느낀 쉼이 녹음에서는 거의 두 박자였다.
+멀리서 다가오는 두 버스의 번호는 거의 똑같아 보일 수 있다.|승객이 색을 구별할 수 있어야 한다|정류장 조명 개선|두 노선의 앞 두 자리가 같았다.
+유명한 그림을 알아본 관람객은 새로운 점을 발견하기 전에 떠날 수도 있다.|관람객이 질문을 알아차려야 한다|유명 작품 반입|한 카드에는 거울 속 인물이 어디를 보는지 묻는 질문이 있었다.
+늦게 온 손님은 온 가족이 먹을 빵보다 혼자 먹을 아침이 필요한 경우가 많다.|손님이 작은 크기를 살 수 있어야 한다|빵값 하락|저녁 일곱 시에 한 손님이 빵 반 덩이를 요청했다.
+결과를 알고 나면 처음부터 예상했다고 믿기 쉽다.|학생들이 예측을 글로 남겨야 한다|과제 난이도 변화|공이 멈출 것이라 예상한 학생이 자신이 쓴 예측을 보고 놀랐다.
+발자국 하나로 잎이 보이기도 전에 묘목이 죽을 수 있다.|산책객이 길로만 다녀야 한다|방문객 감소|어린 식물 몇 포기가 길 가장자리에서 불과 몇 센티미터 떨어져 있었다.
+낯선 표현을 찾다가 생각의 흐름이 끊길 수 있다.|익숙한 말로 용어를 설명해야 한다|짧은 기사로의 전환|한 설명에서는 전문 용어 대신 쇼핑 사례를 썼다.
+레인 전체를 지켜보는 강사는 수영자의 순간적인 호흡 실수를 놓칠 수 있다.|각 조에 강사가 있어야 한다|훈련 기간 연장|강사는 수영장 옆에서 수영자의 머리 각도를 볼 수 있었다.
+토마토 두 개는 시장에 온 경로가 아주 달라도 비슷해 보일 수 있다.|손님이 안내판을 봐야 한다|지역 식품 가격 하락|손님이 배 상자에서 아는 마을 이름을 발견했다.
+한 관객에게 즐거운 갑작스러운 섬광이 다른 관객에게는 벅찰 수 있다.|가족들이 새 선택지를 알아야 한다|새 가족 할인|첫 장면에서 이전의 섬광 대신 일정한 빛을 썼다.
+표준 배식량은 모두가 똑같이 배고프다고 가정한다.|추가 배식을 요청할 수 있어야 한다|메뉴 변화|한 손님은 밥은 반 공기만, 국은 가득 달라고 했다.
+환승에 필요한 정보와 걸어서 귀가할 때 필요한 정보는 다르다.|환승 표시가 계속 보여야 한다|간편한 노선 개통|승객이 지상 도로 이름을 모르고도 환승편을 찾았다.
+몇 달 전에 잡은 예약은 잊기 쉽다.|전화번호가 최신이어야 한다|버스 서비스 개선|환자가 다른 계획을 세우기 직전에 메시지를 받았다.
+모국어가 같은 친구끼리는 학습 언어를 연습하지 않고도 과제를 끝낼 수 있다.|짝끼리 실제로 대화해야 한다|교환학생 방문|한 조는 빠진 단어를 번역하지 않고 설명해야 했다.
+부엌에서 가벼운 컵도 긴 등산에서는 짐이 될 수 있다.|점토가 고르게 말라야 한다|점토 종류 변화|등산객이 빈 컵을 배낭에 넣기 전에 무게를 쟀다.
+수건을 다시 쓰려 해도 쉽게 알릴 방법이 없는 투숙객이 많다.|투숙객이 선택 방법을 이해해야 한다|이용 객실 감소|여행객은 금요일에는 새 수건을 골랐지만 목요일에는 거절했다.
+늘 같은 가수 옆에 서면 합창단 전체의 작은 일부만 듣게 된다.|가수들이 정기적으로 자리를 바꿔야 한다|연습 시간 증가|한 가수가 처음으로 가장 낮은 성부를 또렷이 들었다.
+지도에서 짧아 보이는 길도 직사광선 아래에서는 훨씬 길게 느껴질 수 있다.|나무에 물이 충분해야 한다|더 시원한 여름|정오에 그늘진 벤치는 꽉 찼고 길 건너 벤치는 비어 있었다.
+주변 문장도 볼 수 있으면 인용문이 더 잘 이해된다.|독자가 문서를 열 수 있어야 한다|기사에 관한 공개 토론|독자가 링크를 따라가 인용문 바로 앞 단락을 찾았다.
+상담실 앞에서 남에게 보일까 두려워 도움을 청하지 못할 수 있다.|학생들이 개인정보 보호 규칙을 믿어야 한다|시험 기간 시작|학생이 자정에 익명으로 질문을 보냈다.
+바위 옆 큰 소나무라는 설명은 여러 곳에 들어맞을 수 있다.|양쪽에서 숫자가 보여야 한다|새 이동통신 서비스|신고자는 길의 굽이를 설명하는 대신 번호를 읽었다.
+평면 그림은 한 구조물이 다른 구조물 뒤에 맞물리는 방식을 가릴 수 있다.|학생이 모형을 손으로 돌릴 수 있어야 한다|추가 도해 연습|한 조각을 돌리자 교과서에서는 가려진 면이 드러났다.
+모두 동시에 떠나려 하면 넓은 길도 좁아진다.|주자가 배정 시간을 지켜야 한다|등록자 감소|두 번째 조는 첫 조가 좁은 다리를 다 건널 때까지 기다렸다.
+관찰자의 존재에 따라 눈에 띄는 동물이 달라질 수 있다.|밤에도 카메라가 작동해야 한다|동물 활동의 계절 변화|사진에는 마지막 관찰자가 떠난 몇 분 뒤 작은 동물이 나타났다.
+책을 펴기도 전에 표지의 익숙한 이름이 눈길을 끌곤 한다.|손님이 멈춰 소개 글을 읽어야 한다|젊은 작가 축제|독자는 소개 글에서 익숙한 배경을 알아보고 작가의 첫 소설을 샀다.
+초보자는 도구 이름을 몰라도 할 일을 잘 알 수 있다.|그림이 계속 붙어 있어야 한다|숙련자와 초보자의 비율 변화|학습자는 표지 속 모양을 설명서의 작업과 연결했다.
+빈 컵을 돌려주는 일보다 버스 타는 일이 더 급해 보일 수 있다.|반납 장소가 가까워야 한다|쓰레기 줄이기 캠페인|통근자가 역으로 가는 길에 컵을 반납했다.
+두 목격자가 사건 자체에는 동의해도 원인에 대해서는 의견이 다를 수 있다.|학생이 각 기록의 작성자를 알아야 한다|추가 작문 수업|두 편지는 같은 모임을 각각 축하 행사와 시위로 묘사했다.
+식물이 물을 쓰지 않아도 맨땅에서 물이 사라질 수 있다.|잎이 제자리에 있어야 한다|유난히 비가 많은 달|해 질 무렵에도 나뭇잎 아래 흙은 시원했다.
+모든 악기가 함께 연주하면 미세한 리듬 차이를 듣기 어렵다.|각 파트가 공통 빠르기에 합의해야 한다|곡 난이도 변화|두 연주자는 음을 시작할 정확한 순간에 의견이 달랐다.
+부서지기 쉬운 종이를 펼칠 때마다 가장자리가 조금씩 사라질 수 있다.|사본에 세부가 보존돼야 한다|연구 방문 감소|독자는 종이를 만지지 않고 희미한 서명을 확대했다.
+광장 양 끝에 앉은 사람들은 인사할 기회가 거의 없다.|좌석이 공용 공간을 향해야 한다|잇따른 공개 행사|아이가 둘 사이에 앉아도 되냐고 묻자 두 방문객이 대화를 시작했다.
+두 학생이 전혀 다른 이유로 같은 답을 낼 수 있다.|학습자가 안심하고 실수를 논의할 수 있어야 한다|학급 규모 축소|학생은 두 오류가 서로 상쇄되어 정답이 나왔음을 발견했다.
+한 승객에게 즐거운 대화가 다른 승객의 업무를 방해할 수 있다.|승객이 정숙 규칙을 따라야 한다|운임 변화|여행객은 헤드폰을 꺼낼 필요 없이 한 장을 다 읽었다.
+붐비는 전시장은 너무 시끄러워 녹음된 대화를 듣기 어려울 수 있다.|자막이 충분히 오래 보여야 한다|더 짧은 새 인터뷰들|방문객은 이동하기 전 멈춰서 화자의 마지막 문장을 읽었다.
+마지막 몇 분에 전반부 전체보다 더 많은 실수가 나오기도 한다.|피로가 심해지기 전에 쉬어야 한다|훈련 방식 변화|잠깐 쉰 선수가 돌아오자마자 놓친 신호를 알아챘다.
+세부 사항 하나를 확인하러 방을 건너야 하는 작업자는 대신 기억에 의존할 수 있다.|지침을 최신으로 유지해야 한다|직원의 경험 증가|작업자가 마지막 부품을 붙이기 전 도면을 확인했다.
+바람은 넓고 탁 트인 들판을 지나며 강해진다.|생울타리가 충분히 높이 자라야 한다|폭풍이 적은 계절|폭풍 뒤에도 울타리에 가장 가까운 줄기는 곧게 서 있었다.
+식사를 준비하는 손님은 한 가게 안에서도 멀리 떨어진 여러 곳을 돌아야 할 수 있다.|표지판이 새 배치를 반영해야 한다|주말 인파 감소|손님이 다른 통로로 가지 않고 파스타와 소스를 집었다.
+버튼을 누르는 데는 1초면 돼서 사진가는 장면을 살피기도 전에 누르곤 한다.|학습자가 먼저 스케치를 끝내야 한다|새 카메라 렌즈|학생은 스케치에서 나무를 발견하고 왼쪽으로 세 걸음 옮겼다.
+크기가 다른 두 포장은 비슷한 설탕 양도 아주 다르게 보이게 할 수 있다.|그림에 동일한 1회 제공량을 적용해야 한다|포장 디자인 변화|학부모는 한 음료가 1회분이 아니라 2회분임을 알아챘다.
+소규모 제작진이 도시 구석구석을 직접 경험할 수는 없다.|제보가 제작진에게 전달돼야 한다|두 번째 스튜디오 개설|청취자는 방송에 나온 적 없는 거리를 묘사했다.
+실제로 아무도 지지하지 않는 입장을 상대로 논쟁에서 이길 수도 있다.|상대가 재진술을 수정할 수 있어야 한다|토론 주제 변화|발표자는 상대편이 제안의 한 부분만 반대함을 알게 됐다.
+무성한 잎에 숨은 새는 모습이 보이기 한참 전에 소리부터 들릴 수 있다.|방문객이 녹음을 뚜렷이 들어야 한다|인기 조류 방송|아이는 새 사진을 보기 전에 익숙한 울음소리를 알아봤다.
+균형 잡기를 배우며 자동차까지 살피는 것은 초보자에게 벅찰 수 있다.|초보자가 정기적으로 코스를 이용할 수 있어야 한다|과정 요건 변경|학습자는 지나가는 차 걱정 없이 어깨 너머로 보는 연습을 했다.
+아이를 맡길 곳 없는 부모에게 누구나 오라는 초대는 별 의미가 없다.|부모들이 서비스 이용 가능 여부를 알아야 한다|회의 시간 변경|아이가 옆방에서 노는 동안 부모는 마지막 투표까지 남았다.
+글쓴이가 묵독하면 빠진 낱말을 자신도 모르게 채워 읽을 수 있다.|학생들이 읽는 내용을 주의 깊게 들어야 한다|교사의 두 번째 피드백|글쓴이는 문장 중간에 숨이 차서 문장을 둘로 나눴다.
+`.trim().split('\n').map(x=>x.split('|'))
+const dayOneKo=`
+감독은 기존 곡을 모두 거절했다.|미나는 영화의 독창적인 음악을 작곡해야 했다.
+보호소는 이미 공간이 부족하다.|방을 하나 더 닫으면 문제가 악화될 것이다.
+그 규칙은 다른 곳에서 이미 검증됐다.|의회는 그 규칙을 그대로 채택할지 표결한다.
+물의 양은 같게 유지했다.|빛이 성장 속도에 어떤 영향을 미치는지 살폈다.
+습기가 편지를 훼손했다.|원래 잉크 자국을 보존하려고 건조한 용기에 밀봉했다.
+안내서는 완성됐지만 시각 자료뿐이다.|선택형 녹음이 듣는 사람을 위해 안내서를 보완한다.
+공지에 폐쇄라는 말은 없다.|추후 공지까지라는 표현이 장기 중단 가능성을 암시한다.
+임금과 무역 및 고용 지표를 살폈다.|이는 지역 경제 상황을 보여 준다.
+여러 원인이 확인됐다.|가장 큰 우려는 단연 물 손실이었다.
+오늘 밤 두 행사가 모두 열린다.|환영사가 공연보다 10분 앞선다.
+편집장은 조에게 예산도 직함도 주지 않았다.|유일한 임무는 출판 전에 인용문을 모두 확인하는 것이었다.
+계단 때문에 휠체어 이용자가 들어갈 수 없었다.|주인은 이 장벽을 해결하려 승강기를 설치했다.
+가루는 확대해도 매끈했다.|입자가 아주 고와 가장 작은 구멍도 통과했다.
+선반은 책 무게에도 부러지지 않았다.|가운데가 휘어 완만한 곡선을 그렸다.
+시만 노점을 허가할 수 있다.|금요일에 합격자에게 허가증을 발급한다.
+종이에서는 길이 짧아 보였다.|축척을 보니 1센티미터가 2킬로미터였다.
+한 마을만 조사했다.|그렇게 제한된 근거로 전국에 대한 결론을 내릴 수 없다.
+벌레 수를 세지 않았다.|이웃 밭으로 퍼지는 것을 막으려 그물을 쳤다.
+전제가 모두 참이고 결론이 필연적으로 따라온다.|따라서 논증은 건전하다.
+두 목격자는 차량 색상에 의견이 달랐다.|사고에 대해 서로 다른 진술을 했다.
+씨앗이 발아하려면 수분이 필요하다.|젖은 씨앗도 너무 추우면 싹트지 못할 수 있다.
+두 견습생이 같은 동작을 따라 했다.|한 사람에게는 도움이 됐지만 다른 사람의 리듬은 깨졌다.
+승강장이 붐벼 승차가 늦어졌다.|승차가 늦어지자 더 많은 사람이 몰렸다.
+요리사는 수프 표면만 맛봤다.|소금이 바닥에 가라앉아 그 한 숟갈로는 판단을 그르칠 수 있었다.
+마을 주민이 전시할 이야기를 골랐다.|디자이너는 배치했지만 하나도 삭제할 수 없었다.
+코치는 호루라기를 깃발로 바꿨다.|모두에게 동시에 출발 신호를 주는 목적은 같았다.
+사서는 조용하면 모두에게 도움이 되리라 예상했다.|실제로 몇몇 독자는 일정한 소음 속에서 더 잘했다.
+한 마을은 도구를 공유하고 다른 마을은 빈방을 빌려준다.|둘 다 놀고 있는 자원을 다시 활용한다.
+불이 꺼지기 직전에 종이 울렸다.|전기 기사는 두 회로 사이에 연결이 없음을 확인했다.
+도공은 컵을 가볍게 하려고 더 얇게 만들었다.|그 뒤 운송 중 깨지는 컵이 늘었다.
+연구실은 자원봉사자를 환영한다.|하지만 16세 미만은 서면 허가가 필요하다.
+새 터널은 교통 혼잡을 완화할 수 있다.|운전자들이 이용할지는 여전히 불확실하다.
+페인트가 며칠 만에 벗겨졌다.|습한 공기 때문에 제대로 마르지 않았던 것이다.
+도로 근처에서 새가 더 적게 발견됐다.|조사는 겨울철에만 이루어졌다.
+제안서 작성자는 두 명이었다.|리는 예산을 설계했고 알리는 일정을 작성했다.
+구조대는 안개 속 등산객들의 위치를 찾고 싶었다.|이를 위해 소형 드론을 띄웠다.
+우리는 속도와 전문성을 동일시하는 경향이 있다.|그러나 숙련된 복원가는 작은 자국 하나에 몇 시간을 쓸 수도 있다.
+영수증은 날짜를, 사진은 날씨를, 표는 목적지를 보여 준다.|합치면 여행을 재구성할 수 있다.
+첫 검사에서는 누출이 의심됐다.|다른 기기를 사용한 두 번째 검사에서는 발견되지 않았다.
+전자 입장권은 종이 낭비를 줄인다.|반면 휴대전화가 없는 사람을 소외시킬 수 있다.
+박물관은 금요일에 무료로 입장할 수 있다.|작은 방에 많은 사람이 들어갈 수 없어 시간 예약은 여전히 필요하다.
+두 번째 악기를 배우면 때로 리듬을 이해하기 쉽다.|하지만 기본 손동작도 어려운 초보자에게는 추가 과제가 방해가 될 수 있다.
+마을은 흙길을 포장했다.|빗물이 더는 스며들지 못해 아래 정원으로 물이 더 많이 흘렀다.
+팟캐스트는 유료 회원에게 새 진행자를 평가해 달라고 했다.|높은 평점은 응답자의 열의를 보여 주지만 말 없는 무료 청취자 다수에 관해서는 알려 주는 게 거의 없다.
+아이들이 위험한 건널목을 촬영했다.|기술자들은 사진으로 수리를 계획했고 아이들은 나중에 효과를 확인했다.
+신문은 어려운 용어를 굵게 인쇄하고 여백에 풀이한다.|편집자는 독자가 뜻을 찾으러 떠나지 않고 복잡한 기사를 끝까지 읽기를 바란다.
+정돈된 책상은 흔히 질서를 보여 준다.|그러나 눈에 보이는 알림을 모두 없애면 미완성 일을 잊기 쉽다.
+역사가는 집의 연대를 알아내려고 못과 벽지, 옛 세금 고지서를 살폈다.|결정적인 단일 단서는 없었지만 날짜가 한 십 년 구간에서 겹쳤다.
+매장에서 음악을 틀자 손님이 더 오래 머물렀다.|새 의자도 동시에 들어와 매니저는 어느 변화가 영향을 줬는지 확신하지 못했다.
+단일 교재는 교사들의 수업안 공유를 돕는다.|학생에게 익숙한 지역 이야기를 넣을 기회는 줄어든다.
+비밀번호로 첫 화면을 통과한다.|휴대전화로 온 코드가 없으면 계정은 잠겨 있다.|비밀번호는 열쇠의 절반에 불과하다.
+추천이 기회를 열어도 면접은 위원회가 평가한다.|추천서는 출전권이지 메달은 아니다.
+답장이 없자 벤은 불안해졌다.|불안한 답장이 친구를 더 멀어지게 했다.|답장마다 불길을 더 키웠다.
+블로그는 햇빛 가득한 해변만 보여 주고 뒤의 붐비는 도로는 뺐다.|사진은 열쇠 구멍으로 마을을 보는 것처럼 제한적이다.
+시장은 지역 아이들이 전부 쓴 연설문을 읽었다.|이번에는 시장이 아이들에게 목소리를 빌려주었다.
+점수표는 연습을 안내하도록 설계됐다.|숫자만 높이려고 훈련하자 나침반이 목적지가 됐다.
+독자들은 마지막 장을 닫히는 문으로 여기곤 한다.|이 소설은 창을 열어 집까지 따라오는 질문을 던진다.
+보고서에 도표가 쉰 개나 있었지만 결론은 없었다.|집 없이 벽돌만 쌓여 있었다.
+발자국 하나는 누군가 지나갔음을 시사한다.|왜 그랬는지는 알려 주지 못한다.|발자국은 단서이지 자백이 아니다.
+즉석 번역으로 토론을 따라갈 수 있지만 소리 말장난은 놓친다.|도구가 다리를 놓고 통행료를 받는다.
+학생 악단에서는 혼자 모든 음을 연주할 수 있어야 한다.|그러나 남의 소리를 듣지 않으면 남들이 느려질 때 조용한 대목을 서둘러 연주할 수 있다.|음은 정확해도 음악은 무너진다.|따라서 개인의 정확성은 _____이다.
+학교 온실은 4월에 견학을 시작한다.|각 조는 실내에서 20분을 보낸다.|길이 마르면 안내자가 짧은 야외 산책을 추가할 수도 있다.|식수는 각 조가 가져와야 하지만 장갑은 입구에 있다.|예약은 방문 사흘 전에 마감한다.
+마을은 돌담을 철망으로 바꿨다.|이렇게 은신처를 잃자 둥지를 트는 새가 줄었다.|곤충을 먹는 새가 줄어 근처 농작물 피해가 늘었다.|기존 담과 달리 새 울타리에는 둥지를 지킬 틈이 없었다.
+도시가 앱으로 민원을 받는다.|관계자는 신고 지도를 지역 수요의 모습이라며 자랑스럽게 보여 준다.|하지만 인터넷 접근이 어려운 주민은 지도에 거의 나타나지 않는다.|화면에서 비어 보이는 동네에도 도움을 청할 방법이 없는 사람이 가득할 수 있다.
+배우들은 연습 후 의상 제작자들을 만났다.|제작자들은 배우들에게 재킷을 입고 양팔을 들라고 했다.|일부 소매가 너무 끼었다.|배우들이 가만히 서 있는 동안 그들은 바늘과 어울리는 실을 꺼내 솔기를 풀기 시작했다.
+이웃 여러분, 이번 주 공동 정원에 회원들이 다 따지 못할 만큼 과일이 많습니다.|지역 급식소에서 쓰기로 했지만 토요일 정오까지 도착해야 합니다.|그날 아침 한 시간이 가능하면 바구니를 들고 입구로 와 주세요.|사다리는 제공합니다.
+그러나 설계 시간이 줄어드는 듯한 이 상황은 강점이 될 수 있다.|작은 회사는 업무마다 전문가를 따로 둘 수 없다.|디자이너가 고객 응대에 몇 시간을 쓰면 설계 시간이 낭비되는 듯하다.|이 대화로 다른 부서를 거치기 전에 불만을 듣는다.|직접적인 의견으로 빠른 수정이 가능하다.|한 회사는 몇 시간 만에 손잡이를 재설계했다.|수정 제품은 다음 주 매장에 나왔다.
+워크숍에서 한 조는 전문가의 완성된 스케치를 베꼈다.|다른 조는 전문가가 선을 지우고 그림자 각도를 바꾸는 것을 봤다.|다른 장면을 그리라고 하자 두 번째 조가 더 쉽게 적응했다.|선택을 버린 이유를 보며 완성작만으로는 얻을 수 없는 것을 얻었다.|결과물만이 아니라 (A)를 관찰해 새 과제에 (B)하는 데 도움이 됐다.
+옆 학교에서 독서 프로그램 사용 후 점수가 올라 우리 마을도 도입하려 한다.|그 학교는 도서관 운영 시간도 두 배로 늘리고 지도 교사도 두 명 채용했다.|전체 예산을 쓰기 전에 자원은 비슷하되 프로그램 사용 여부가 다른 학교들을 비교해야 한다.
+묘목장에서 빨리 자라는 한 품종만 기르면 계획하기 쉽다.|같은 일정으로 모든 모판에 물을 주고 출하 시기를 예측할 수 있다.|하지만 그 품종의 병이 모든 모판을 한꺼번에 덮칠 수 있다.|혼합 재배는 관리가 어렵지만 나머지를 죽이는 전염병에도 일부가 살아남을 수 있다.
+`.trim().split('\n').map(s=>s.split('|'))
+const contextKo=`
+기록은 내가 맡았다.|나 혼자 안전하게 지켜야 했다.
+소포가 반송됐다.|주소에 번지가 빠졌다.
+큰 가방은 안으로 가져갈 수 없다.|안내 데스크에 맡길 수 있다.
+폭풍에도 다리는 구조적으로 튼튼했다.|금이 간 들보가 없었다.
+화요일이면 좋다.|그때 만날 수 있다.
+프린터에 무슨 문제가 있나요?|종이가 계속 걸려요.
+처음에는 아무도 신청하지 않았다.|발견물의 사진이 더 알고 싶어 하는 학생들의 관심을 불러일으켰다.
+은행이 예금액보다 많이 돌려줬다.|차액은 1년 치 이자였다.
+그녀는 그 회사 직원이 아니다.|그래도 보유 지분 덕분에 이익을 나눠 받을 권리가 있다.
+체험 수업을 받아 보시겠어요?|등록 전에 체험할 수 있어요.
+철자는 맞다.|이름을 소문자 대신 대문자로 시작하면 된다.
+친구들은 그녀의 구직을 자주 도왔다.|돈이 없을 때도 그 관계는 사회적 자본이었다.
+주문을 처리할 수 없었다.|파란 재킷이 모두 품절이었다.
+모든 불만에 똑같은 상투적 답변이 돌아왔다.|우리의 구체적인 우려를 다루는 사람이 없었다.
+배가 심하게 흔들렸다.|넘어지지 않고 균형을 잡으려고 팔을 벌렸다.
+현금이 없었다.|가게는 외상으로 사고 다음 달에 내도록 해 줬다.
+이 과목은 졸업 요건에 포함된다.|이수하면 1학점을 얻는다.
+발명품은 잘 작동했지만 시장이 없었다.|아무도 사려고 하지 않았다.
+시내에 오시면 방문해 주세요.|만나 뵙고 싶습니다.
+사진은 멀쩡했다.|나무 액자 모서리만 금이 갔다.
+그녀의 속도에 맞설 주자는 드물다.|그녀는 다른 선수들을 크게 앞서 결승선을 통과한다.
+셔츠가 깨끗하지만 구겨졌다.|따뜻한 다리미로 다려 주세요.
+마을에는 유명한 기념물이 없다.|조용한 거리와 친절한 주민이 매력이다.
+협상이 결렬됐다.|노동자들이 파업해 생산이 멈췄다.
+자정에 시계가 열두 번 울릴 것이다.|종소리를 들어 봐라.
+저녁을 대접할게요.|두 사람 몫을 제가 내겠습니다.
+양쪽 모두 재판을 원하지 않았다.|협상으로 분쟁을 해결하기로 합의했다.
+인파를 어림잡지 마세요.|입장할 때 한 명씩 세어 주세요.
+`.trim().split('\n').map(s=>s.split('|'))
+</script><script>
+const splitEnglish=t=>t.split(/(?<=[.!?][\]”]?)\s+|(?=→ )/).map(s=>s.trim()).filter(Boolean)
+const contextPairs=new Map(contextSets.flat().filter(x=>splitEnglish(x.text).length>1).map((x,i)=>[x,contextKo[i]]))
+function contextParts(t){return splitEnglish(t.text).map((s,i)=>[s,contextPairs.get(t)?.[i]||t.ko])}
+function firstParts(q){
+ if(!/[a-z]/i.test(q.p))return [[q.p,'']]
+ const i=q.i,ko=i<20?dayOneKo[i]:i<30?[]:i<40?dayOneKo[i-10]:i<50?[q.ko]:i<60?q.ko.split(' → '):dayOneKo[i-30]
+ return splitEnglish(q.p).map((s,j)=>[s,ko[j]||q.ko])
+}
+function readingParts(day,a,q){
+ const n=day-2,k=q.k,j=(n+5*k+17*(a-3))%49,f=readingFrame(j,k,n)
+ const [why,cond,other,detail]=caseKorean[j],{person,method,aim,result,loss}=f
+ const start=person+' 측이 시행한 조치는 ‘'+method+'’였다.',purpose=person+' 측은 ‘'+aim+'’을 목표로 ‘'+method+'’ 방식을 도입했다.'
+ const weeks=2+j%6
+ const tr=[
+ [purpose,'계획이 효과를 내려면 '+cond+'.','그렇더라도 성공은 사람들이 어떻게 쓰느냐에 달려 있다.'],
+ [start,'기록에 나타난 변화는 ‘'+result+'’였다.','같은 시기에 다른 변화도 있었다. 바로 '+other+'였다.','기록만으로는 변화 중 얼마가 이 사업 덕분인지 알 수 없다.'],
+ [purpose,'자원자 '+(8+j%15)+'명만 이용 경험을 자세히 기록했다.','이들은 ‘'+result+'’ 현상을 보고했지만 다른 사람에게서는 기록을 받지 않았다.'],
+ [purpose,'팀은 얼마나 자주 이용하는지 기록할 수 있었다.','원래 목표를 달성했는지는 별개의 문제다.'],
+ [start,'변화가 가져온 성과는 ‘'+result+'’였다.','그러나 이 이점에는 대가가 따랐다.','팀은 ‘'+loss+'’ 문제도 보고했다.'],
+ [purpose,'초기 보고에 따르면 ‘'+method+'’ 덕분에 ‘'+result+'’ 현상이 생길 수 있다.','연구진은 다른 실험에서도 같은 효과가 나올 것이라고 보장하지 않았다.'],
+ [start,'처음 '+weeks+'주 동안 팀은 ‘'+result+'’ 현상을 기록했다.','그 이후의 후속 자료는 없었다.'],
+ ['학생 위원회는 ‘'+aim+'’을 위한 방법을 제안했다.','제안을 실행한 주체는 '+person+' 측이었다.',start,'나중에 독립 평가자들이 ‘'+result+'’ 현상을 기록했다.'],
+ [start,'최근 보고서에는 ‘'+result+'’ 현상이 기록됐다.','그러나 팀은 결과 측정 방식도 바꿨다.','이전 수치와 새 수치를 직접 비교할 수 없다.'],
+ [purpose,'한 집단은 ‘'+result+'’ 성과를 반겼지만 다른 집단은 ‘'+loss+'’ 문제에 주목했다.','두 집단은 일어난 사실에는 동의했지만 가치 있는 일이었는지에 대해서는 의견이 달랐다.']
+ ][k]
+ const phrases=new Map(f.lines.flatMap(splitEnglish).map((t,i)=>[t,tr[i]]))
+ phrases.set(f.why,why);phrases.set(f.detail,detail);phrases.set(f.start,start)
+ const extra={
+ 'The findings should be read in this context.':'이런 맥락에서 결과를 읽어야 한다.',
+ 'The team had a practical concern.':'팀에는 현실적인 고민이 있었다.',
+ 'An example from the project illustrates the setting.':'사업의 한 사례가 배경을 보여 준다.',
+ 'A reviewer put it this way.':'한 평가자는 이렇게 표현했다.',
+ 'In short, meeting a requirement ________.':'요컨대 요건을 충족하는 것은 ________.',
+ 'Without a comparison, the apparent success leaves a difficult question open.':'비교가 없다면 겉으로 보이는 성공에도 어려운 질문이 남는다.',
+ 'The researchers were careful to name the source of their evidence.':'연구자들은 근거의 출처를 주의 깊게 밝혔다.',
+ 'Before calling the plan a success, ask what those numbers actually tell us.':'계획이 성공했다고 말하기 전에 숫자가 실제로 무엇을 보여 주는지 질문하라.',
+ 'Summary · The project brought (A), but also involved (B).':'요약하면 이 사업은 (A)를 가져왔지만 (B)도 수반했다.',
+ 'A second trial is now being planned.':'두 번째 실험을 계획 중이다.',
+ 'A report described the trial in chronological order.':'보고서는 실험을 시간 순으로 서술했다.',
+ 'This was the first day of the trial.':'이날이 실험 첫날이었다.',
+ 'These were the only weeks covered by the team’s log.':'팀의 일지에 기록된 기간은 이 몇 주뿐이었다.',
+ 'Beyond those recorded weeks, there was no follow-up.':'기록된 몇 주가 지난 뒤에는 후속 조사가 없었다.',
+ 'A longer study would be needed to judge lasting effects.':'지속 효과를 판단하려면 더 긴 연구가 필요하다.',
+ 'The final report credited each contributor separately.':'최종 보고서는 각자의 기여를 따로 인정했다.',
+ 'This apparent improvement, however, needs to be interpreted with care.':'그러나 겉으로 보이는 이 개선은 신중하게 해석해야 한다.',
+ 'The project began with a practical difficulty.':'사업은 현실적인 어려움에서 출발했다.',
+ 'The team then collected its first set of figures.':'그런 다음 팀은 첫 수치를 수집했다.',
+ 'The reason for caution is a change in how the outcome was measured.':'주의해야 할 이유는 결과 측정 방법이 달라졌기 때문이다.',
+ 'The earlier and later figures were collected using different rules.':'전후 수치는 서로 다른 규칙으로 수집됐다.',
+ 'A common standard is needed before a comparison can be made.':'비교하려면 먼저 공통 기준이 필요하다.',
+ 'Until then, any judgment should remain tentative.':'그때까지 판단은 잠정적이어야 한다.',
+ 'A new report is planned.':'새 보고서가 예정돼 있다.'
+ }
+ const claims=[
+ ['조건만 갖추면 반드시 성공한다.','필수 조건 충족과 무관하게 성공할 수 있다.','필수 조건이 충족되지 않아야만 계획이 효과를 낸다.','성공은 전적으로 예산 규모에 달려 있다.'],
+ ['이 조치만으로 변화를 전부 설명할 수 있다.','보고된 개선 때문에 팀이 조치를 채택했다.','기록은 이 조치가 기여했을 가능성을 배제한다.','두 요인이 정확히 똑같이 기여했다.'],
+ ['참여자 전체에 관한 근거가 있다.','사업 외부 사람만 개선을 보고했다.','정보를 제공한 자원자는 없다.','참여자는 무작위 추첨으로 선정됐다.'],
+ ['최종 목표는 단순히 이용을 늘리는 것이었다.','이용 기록은 목표 달성을 입증한다.','팀은 애초에 그 목표를 의도하지 않았다.','진짜 목표는 예산 증액이었다.'],
+ ['유일한 결과는 '+result+'였다.','변화가 ‘'+loss+'’ 문제를 막았다.','팀은 비용이 이익보다 크다고 계산했다.','보고된 이점 때문에 처음부터 이 조치를 도입했다.'],
+ ['조치는 반드시 ‘'+result+'’로 이어진다.','조치가 그런 성과로 이어질 가능성은 없다.','조치는 반드시 그 성과의 결과다.','연구자들이 다음 변화의 정확한 크기를 예측했다.'],
+ ['팀은 일 년 내내 개선을 기록했다.','팀은 초기 변화를 전혀 기록하지 못했다.',weeks+'주 후에는 개선이 끝났음이 틀림없다.','자금 문제로 사업을 종료했다.'],
+ ['학생 위원회가 '+person+' 측의 제안을 실행했다.','독립 평가자들이 조치를 제안하고 실행했다.','모든 단계에 학생 위원회만 참여했다.','공개 투표로 평가자를 선정했다.'],
+ ['두 보고서는 완전히 같은 방식으로 측정했다.','수치가 조치의 효과를 확실히 입증한다.','칭찬받으려고 일부러 자료를 바꿨다.','보고된 개선의 크기만 중요하다.'],
+ ['변화의 가치에는 동의했지만 사실을 두고 다퉜다.','모든 집단이 사업을 가치 있게 여겼다.','논쟁은 오직 ‘'+result+'’에 관한 것이었다.','세 번째 집단의 투표로 의견 차이가 해소됐다.']
+ ][k]
+ f.claims.slice(1).forEach(([,s],i)=>phrases.set(s,claims[i]))
+ return q.lines.flatMap(t=>splitEnglish(t.replace('선택지  →  ','선택지 → '))).filter(s=>s!=='선택지').map(s=>{
+ const key=s.replace(/^(?:◆|→|삽입문 ·|[①②③④⑤]|\([ABC]\))\s*/,'')
+ const ko=phrases.get(key)||extra[key]||(key.startsWith('“')?lenses[k][7]:key===lenses[k][10]?lenses[k][11]:'')
+ return [s,ko]
+ })
+}
+</script><script>
+// Only the open document owns answer records. No saved position.
+const attempts=new WeakMap()
+let run=null
+function sheet(d=u.selectedDay||1){
+ if(!attempts.has(u))attempts.set(u,new Map())
+ const days=attempts.get(u)
+ if(!days.has(d))days.set(d,new Map())
+ return days.get(d)
+}
+function wrongIds(d){return [...sheet(d)].filter(([,r])=>r.missed).map(([id])=>id).sort((a,b)=>a-b)}
+function exercise(d,id){
+ const a=Math.floor(id/10),i=id%10
+ if(d===1){
+ const q=bank[id],w=words[id]
+ const options=q.opts.map(([text,code,why],j)=>{
+ if(w&&a===0){
+ const meaning=j===q.correct?w[3]:w.slice(5,9).find(t=>t.startsWith(text+' '))?.slice(text.length+1)
+ why=text+' · '+meaning+' — '+why
+ }
+ return {text,why,code}
+ })
+ return {prompt:q.prompt,lines:[q.p],options,correct:q.correct,keyWord:w?.[0],note:q.why,parts:firstParts(q)}
+ }
+ if(a===0){
+ const {target,reverse,options,correct}=wordItem(d,i)
+ return {prompt:reverse?'다음 뜻에 맞는 영어 표현은?':'다음 표현의 뜻은?',lines:[reverse?target.meaning:target.phrase],parts:[[reverse?target.meaning:target.phrase,reverse?'':target.meaning]],keyWord:target.phrase,correct,note:target.phrase+' · '+target.meaning,options:options.map((x,j)=>({text:reverse?x.phrase:x.meaning,why:x.phrase+' · '+x.meaning+(j===correct?'':' — 문제의 표현은 ‘'+target.phrase+'’로 ‘'+target.meaning+'’을 뜻합니다.')}))}
+ }
+ if(a===1){
+ const {target:t,options,correct}=contextItem(d,i)
+ return {prompt:'문맥에서 '+t.word+'의 의미는?',lines:[t.text],parts:contextParts(t),keyWord:t.word,correct,note:t.clue+' · '+t.ko,options:options.map((x,j)=>({text:x.meaning,why:t.word+' · '+x.meaning+' — '+(j===correct?'본문 단서':'이 뜻이 쓰이는 다른 상황')+' “'+x.clue+'” '+x.ko+(j===correct?'':' 여기서는 “'+t.clue+'”가 핵심입니다.')}))}
+ }
+ const q=areaQuestion(a,d,i)
+ return {...q,note:q.options[q.correct].why,parts:a===2?q.lines.map(t=>[t,'']):readingParts(d,a,q)}
+}
+function todayHome(){
+ const d=u.selectedDay||1,m=sheet(d),n=m.size,wrong=wrongIds(d)
+ const controls=btn('100문항 처음부터 →','begin()','primary lime')+btn('영어 음성','voiceDialog()')+btn('오답 '+wrong.length+'개 · PDF',"go('review')")
+ const cards=areas.map((title,a)=>{
+ const count=[...m.keys()].filter(i=>Math.floor(i/10)===a).length
+ return btn('<div class="row">'+icon(a)+'<small>'+pad(a+1)+'</small></div><h3>'+title+'</h3>'+bar(count*10)+'<div class="row"><small>'+count+' / 10문항</small><strong>1번부터 →</strong></div>','begin('+a+')','tile')
+ })
+ return dayPicker()+'<section class="studyHero"><div><strong>DAY '+pad(d)+'　·　'+n+' / 100문항</strong><h1>'+(n===100?'오늘의 학습 완료':'오늘의 영어 훈련')+'</h1><div>10개 영역 · 각 10문항</div><div class="actions">'+controls+'</div></div></section><div class="row intro"><h2>영역별 학습</h2>'+btn('혼동 어휘 배치표','showPlan('+d+')')+'</div><p>다시 들어오면 1번부터 시작해요. 새로고침하거나 창을 닫으면 오답도 사라지니 먼저 PDF를 저장하세요.</p>'+grid(cards,'tiles')
+}
+function begin(area=null,ids=null){
+ const d=u.selectedDay||1,list=ids||Array.from({length:area===null?100:10},(_,i)=>i+(area||0)*10)
+ if(!list.length)return
+ run={d,area,list,index:0,answers:[],review:!!ids}
+ go('practice')
+}
+function pick(j){
+ const {d,list,index,answers,review}=run,id=list[index],q=exercise(d,id)
+ if(answers[index]!=null)return
+ answers[index]=j
+ if(!review){
+ const m=sheet(d),old=m.get(id)
+ if(!old||(!old.missed&&j!==q.correct))m.set(id,{choice:j,missed:j!==q.correct})
+ }
+ const open=[...document.querySelectorAll('.sentence[aria-expanded=true]')].map(b=>b.dataset.i)
+ render()
+ open.forEach(i=>document.querySelector('.sentence[data-i="'+i+'"]')?.click())
+ document.querySelector('#verdict').scrollIntoView({block:'start'})
+}
+function movePractice(n){stopReading();run.index+=n;render()}
+function practiceView(){
+ const {d,list,index,answers,area,review}=run,id=list[index],j=answers[index],answered=j!=null
+ if(id==null)return resultView()
+ const q=exercise(d,id),a=Math.floor(id/10),last=index===list.length-1
+ const nextText=last?'결과 보기 →':Math.floor(list[index+1]/10)!==a?'다음 · '+areas[Math.floor(list[index+1]/10)]+' →':'다음 문제 →'
+ const passage=q.parts.map(([t,k],i)=>{
+ const text=html(t).replace(/\[(.*?)\]/g,'<u>$1</u>')
+ return k?'<button class="sentence" data-i="'+i+'" aria-expanded="false" onclick="toggleKo(this)">'+text+'</button><span class="korean" hidden>'+html(k)+'</span>':text
+ }).join(' ')
+ return '<div class="row intro lessonTools">'+btn('← Day '+d+' 목록',"go(\'home\')")+'<b>'+(review?'오답 복습':'Day '+d)+'　'+(index+1)+' / '+list.length+'</b></div>'+bar((index+Number(answered))*100/list.length)+
+ '<section class="panel quiz instant"><div class="row"><strong>'+areas[a]+' · '+(id%10+1)+'번</strong><div>'+btn('음성 설정','voiceDialog()')+(q.keyWord?btn('▷ 단어','listenPart(true)'):'')+(q.parts.some(x=>x[1])?btn('▷ 지문','listenPart(false)'):'')+'</div></div><h2>'+html(q.prompt)+'</h2>'+
+ (q.parts.some(x=>x[1])?'<small>영어 문장을 누르면 바로 아래에 해석이 열려요.</small>':'')+'<div class="passage">'+passage+'</div>'+
+ (answered?'<aside id="verdict" role="status"><h3>'+(j===q.correct?'정답입니다':'내 답 '+nums[j]+' · 오답')+'　정답 '+nums[q.correct]+' '+html(q.options[q.correct].text)+'</h3>'+html(q.note)+'</aside>':'')+
+ q.options.map((x,i)=>'<button class="choice '+(!answered?'':i===q.correct?'good':i===j?'bad':'')+'" '+(answered?'disabled':'onclick="pick('+i+')"')+'><b>'+nums[i]+'</b><span>'+html(x.text)+(answered?'<small>'+(i===q.correct?'정답':i===j?'내가 고른 오답':'오답')+' · '+html(x.why)+'</small>':'')+'</span></button>').join('')+
+ '<div class="actions stepBar">'+(index?btn('← 이전','movePractice(-1)'):'')+(answered?btn(nextText,'movePractice(1)','primary next'):'')+'</div></section>'
+}
+function toggleKo(el){const t=el.nextElementSibling;t.hidden=!t.hidden;el.setAttribute('aria-expanded',String(!t.hidden))}
+function listenPart(word){
+ const q=exercise(run.d,run.list[run.index])
+ speak(word?q.keyWord:q.lines.join(' ').replace('___',run.answers[run.index]==null?'blank':q.keyWord||'blank').replace(/[가-힣◆→]/g,''))
+}
+function resultView(){
+ const {d,area,answers,list,review}=run
+ const score=answers.filter((v,i)=>exercise(d,list[i]).correct===v).length
+ return '<section class="panel"><h2>'+(review?'오답 복습':areas[area]||'100문항')+' 완료 · '+score+' / '+list.length+' 정답</h2><div class="actions">'+
+ (area!=null&&area<9?btn('다음 · '+areas[area+1]+' →','begin('+(area+1)+')','primary'):'')+btn('Day '+d+' 목록',"go('home')")+'</div></section>'+reviewOnly()
+}
+function reviewOnly(){
+ const d=u.selectedDay||1,ids=wrongIds(d),n=sheet(d).size
+ return '<section class="panel"><div class="row"><h2>Day '+d+' · '+n+' / 100문항</h2>'+btn('영역 선택',"go('home')")+'</div><p>이 창에서 푼 문항과 오답을 정리합니다. 창을 닫거나 새로고침하기 전에 저장하세요.</p>'+
+ (n?'<div class="actions">'+['학습 PDF 저장','단어장','핵심 개념','오답노트','오답 시험지'].map((t,i)=>(i>=3&&!ids.length||i===1&&![...sheet(d).keys()].some(id=>id<20)||i===2&&![...sheet(d).keys()].some(id=>id>=20))?'':btn(t,'downloadPDF('+i+','+d+')',i?'':'primary')).join('')+'</div><small>iPad에서는 PDF를 열고 공유 → 파일에 저장을 선택하세요.</small>':'')+
+ '</section><section class="panel"><h2>틀린 문제 '+ids.length+'개</h2>'+(ids.length?btn('오답만 다시 풀기 →','begin(null,wrongIds('+d+'))','primary'):'아직 틀린 문제가 없어요.')+
+ ids.map(id=>'<div class="row reviewItem"><span>'+areas[Math.floor(id/10)]+' · '+(id%10+1)+'번</span>'+btn('다시 풀기','begin(null,['+id+'])')+'</div>').join('')+'</section>'
+}
+</script><script>
+// Isolate the optional online model loader from the app and student profiles.
+let narrator,voiceJob=0
+const neuralNames={af_heart:'미국 · Heart',am_michael:'미국 · Michael',bf_emma:'영국 · Emma',bm_george:'영국 · George'}
+let narrationQueue=[]
+function modelSpeak(text,voice,continuing=false){
+ if(!continuing){
+ narrationQueue=splitEnglish(text.replace(/[\[\]]/g,'').replace(/_{3,}/g,' blank ').replace(/\([ABC①②③④⑤]\)/g,' ')).filter(s=>/[a-z]/i.test(s))
+ text=narrationQueue.shift()||text
+ }
+ const job=++voiceJob
+ soundContext??=new (window.AudioContext||window.webkitAudioContext)()
+ soundContext.resume()
+ const send=()=>narrator.contentWindow.postMessage({text,voice,speed:voicePref.speed,job},'*')
+ if(!continuing)notify('영어 음성 준비 중 · 첫 실행에는 시간이 걸립니다.')
+ if(narrator)return send()
+ narrator=document.createElement('iframe')
+ narrator.hidden=true
+ narrator.setAttribute('sandbox','allow-scripts')
+ narrator.srcdoc=`<script>
+ Object.defineProperty(globalThis,'caches',{value:{open:async()=>({match:async()=>undefined,put:async()=>{}})}})
+ let loading
+ onmessage=async({data:{text,voice,speed,job}})=>{
+ try{
+ loading??=import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js').then(({KokoroTTS})=>KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'}))
+ const model=await loading
+ const audio=await model.generate(text,{voice,speed})
+ parent.postMessage({job,pcm:audio.audio,rate:audio.sampling_rate},'*',[audio.audio.buffer])
+ }catch(e){loading=null;parent.postMessage({job,error:String(e)},'*')}
+ }
+ <\/script>`
+ narrator.onload=send
+ document.body.append(narrator)
+}
+addEventListener('message',e=>{
+ if(!narrator||e.source!==narrator.contentWindow||e.data?.job!==voiceJob)return
+ const {error,pcm,rate,job}=e.data
+ if(error||!pcm?.length){
+ console.warn('Voice',error)
+ notify('고음질 음성을 불러오지 못했습니다. 기본 음성으로 전환합니다.')
+ voicePref.name=''
+ const el=$('voiceSelect');if(el)el.value=''
+ if(voicePref.last)speak(voicePref.last)
+ return
+ }
+ const buf=soundContext.createBuffer(1,pcm.length,rate||24000)
+ buf.copyToChannel(pcm,0)
+ const source=playing=soundContext.createBufferSource()
+ source.buffer=buf;source.connect(soundContext.destination)
+ source.onended=()=>{if(playing===source)playing=null;if(job===voiceJob&&narrationQueue.length)modelSpeak(narrationQueue.shift(),voicePref.name,true)}
+ source.start();notify('고음질 영어 재생 중')
+})
+</script><script>
+const voicePref={name:'',speed:1}
+function englishVoices(){
+ const score=v=>100*Number(/natural|premium|enhanced|neural|고급|자연/i.test(v.name))+20*Number(/en[-_]US/i.test(v.lang))+15*Number(/en[-_]GB/i.test(v.lang))+10*Number(/Aria|Jenny|Samantha|Google US English|Ava|Daniel/i.test(v.name))
+ return (window.speechSynthesis?.getVoices()||[]).filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>score(b)-score(a))
+}
+function stopReading(){voiceJob++;
+ window.speechSynthesis?.cancel()
+ if(playing){playing.stop();playing=null}
+}
+function speak(text){
+ stopReading()
+ voicePref.last=text;if(neuralNames[voicePref.name])return modelSpeak(text,voicePref.name)
+ const vs=englishVoices(),voice=vs.find(v=>v.voiceURI===voicePref.name)||vs[0]
+ const fallback=()=>{if(!offlineVoice(text))notify('영어 음성을 사용할 수 없습니다. 기기에서 영어 음성을 추가해 주세요.')}
+ if(!window.speechSynthesis)return fallback()
+ const msg=new SpeechSynthesisUtterance(text.replace(/[\[\]]/g,'').replace(/_{3,}/g,' blank ').replace(/\([ABC①②③④⑤]\)/g,' '))
+ msg.lang=voice?.lang||'en-US'
+ if(voice)msg.voice=voice
+ msg.rate=voicePref.speed
+ msg.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fallback()}
+ speechSynthesis.speak(msg)
+}
+function voiceDialog(){
+ const dialog=document.createElement('dialog')
+ dialog.className='voiceDialog'
+ document.body.append(dialog)
+ dialog.innerHTML='<div class="row"><h2>영어 음성</h2>'+btn('닫기',"this.closest(\'dialog\').close()")+'</div><label>목소리<select id="voiceSelect"></select></label><label>속도<select id="voiceRate">'+[.8,.9,1,1.1,1.2].map(v=>'<option '+(v===voicePref.speed?'selected':'')+' value="'+v+'">'+v+'배</option>').join('')+'</select></label><p>고음질 음성은 첫 실행에 약 100MB를 내려받습니다. Wi-Fi에서 사용하세요. 기기에서 음성을 합성하며, 창을 닫으면 설정이 초기화됩니다.</p>'+btn('▷ 미리 듣기',"speak(\'She will compose an original score for the film.\')",'primary')
+ const update=()=>{const vs=englishVoices(),el=$('voiceSelect');el.replaceChildren(new Option('자동 · '+(vs[0]?.name||'기본 미국 영어'),''),...Object.entries(neuralNames).map(([key,label])=>new Option(label+' · 고음질',key)),...vs.map(v=>new Option(v.lang+' · '+v.name,v.voiceURI)));el.value=voicePref.name}
+ update()
+ $('voiceSelect').onchange=e=>voicePref.name=e.target.value
+ $('voiceRate').onchange=e=>voicePref.speed=+e.target.value
+ window.speechSynthesis?.addEventListener('voiceschanged',update)
+ dialog.onclose=()=>{stopReading();window.speechSynthesis?.removeEventListener('voiceschanged',update);dialog.remove()}
+ dialog.showModal()
 }
 </script><script>
 const $=s=>document.getElementById(s),html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pad=n=>String(n).padStart(2,'0'),date=(d=new Date)=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),plus=(d,n)=>{let x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return date(x)}
 const fresh=(name,score)=>({id:crypto.randomUUID(),name,role:'student',scores:[{day:date(),score}],logs:[],session:null,due:[],seconds:{},page:'home'})
-const storage={read(){return JSON.parse(localStorage.getItem('english92.v1')||'null')||{version:1,current:0,students:[fresh('나',60)]}},write(){try{localStorage.setItem('english92.v1',JSON.stringify(db))}catch{notify('저장 공간을 확인하세요. 현재 진행 상황을 저장하지 못했습니다.')}}}
+const storage={read(){return JSON.parse(localStorage.getItem('english92.v1')||'null')||{version:1,current:0,students:[fresh('나',60)]}},write(){try{localStorage.setItem("english92.v1",JSON.stringify({...db,students:db.students.map(x=>({...x,page:"home",selectedDay:1}))}))}catch{notify("프로필 저장 공간을 확인하세요.")}}}
 let db=storage.read(),u=db.students[db.current],noticeTimer,period='day',chart=0
+u.page='home';u.selectedDay=1;
 function notify(t){$('notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',4000)}
 const main=()=>u.logs.filter(r=>r.mode==='main'),miss=r=>r.first!==true,errors=()=>main().filter(miss),done=()=>main().length===100,rate=(rs,f=r=>r.first)=>rs.length?Math.round(rs.filter(f).length*100/rs.length)+'%':'—',duration=t=>Math.floor(t/60)+'분 '+pad(t%60)+'초',total=()=>Object.values(u.seconds).reduce((a,b)=>a+b,0),due=()=>u.due.filter(x=>!x.finished&&x.day<=date()).sort((a,b)=>a.day.localeCompare(b.day))
 const btn=(label,doit,cl='')=>'<button class="'+cl+'" onclick="'+doit+'">'+label+'</button>',bar=n=>'<div class="track"><i style="width:'+n+'%"></i></div>',grid=(list,cl='')=>'<div class="grid '+cl+'">'+list.join('')+'</div>',stat=(l,v)=>'<div class="stat"><small>'+l+'</small><b>'+v+'</b></div>'
 const drawings=['M4 5h6l3 3h7v12H4z M8 16l2-5 2 5m-3-2h2m4-2h2m-2 3h2','M10 17a7 7 0 1 0 0-14 7 7 0 1 0 0 14m5-2 6 6M7 9h6m-6 3h4','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M12 2l10 6-10 6L2 8z M2 12l10 6 10-6M2 16l10 6 10-6','M3 8h17l-4-4M21 16H4l4 4','M5 3h14v18H5z M9 8h6m-6 4 6 5m0-5-6 5','M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z','M3 4h18l-7 9v6l-4 2v-8z','M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4','M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-6']
 function icon(i){return '<span class="icon c'+i%5+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+drawings[i]+'"/></svg></span>'}
-function go(page){if(playing)playing.stop();u.page=page;render()}
+function go(page){syncBack(page);if(page==='quiz')u.selectedDay=1;stopReading();if(page!=="practice")run=null;u.page=page;render()}
 function render(){
+
  storage.write()
- $('nav').innerHTML=['오늘의 학습','맞춤 복습','교사 리포트'].map((s,i)=>{let p=['home','review','teacher'][i];return btn(s,"go('"+p+"')",u.page===p||(!i&&['quiz','dailyWords','dailyContext','dailyLogic'].includes(u.page))?'active':'')}).join('')
+ $('nav').innerHTML=['오늘의 학습','맞춤 복습','교사 리포트'].map((s,i)=>{let p=['home','review','teacher'][i];return btn(s,"go('"+p+"')",u.page===p||(!i&&['practice','dailyWords','dailyContext','dailyLogic'].includes(u.page))?'active':'')}).join('')
  $('user').innerHTML='<b>'+html(u.name[0])+'</b> '+html(u.name)+' ▾'
- $('app').innerHTML=({home,quiz,review,teacher,dailyWords,dailyContext,dailyLogic,roundResult}[u.page])()
+ $('app').innerHTML=({home:todayHome,practice:practiceView,review:reviewOnly,teacher}[u.page])()
  window.scrollTo(0,0)
+ if(activeLesson()&&document.querySelector('.quiz .choice.bad')&&!document.querySelector('.quiz .next'))document.querySelector('.quiz aside')?.scrollIntoView({block:'nearest'})
 }
 function launch(items,mode){
  if(!items.length)return
@@ -2611,16 +3190,6 @@ for(let type of ['pointerdown','keydown','scroll','touchstart'])addEventListener
 setInterval(()=>{if(document.hidden||u.page!=='quiz'||Date.now()-awake>90000)return
  u.seconds[date()]=(u.seconds[date()]||0)+1;u.session.seconds++;if($('clock'))$('clock').textContent=duration(u.session.seconds);storage.write()
 },1000)
-function speak(t){
- try{if(offlineVoice(t))return}catch(e){console.warn(e)}
- if(!window.speechSynthesis)return notify('브라우저에서 음성을 지원하지 않습니다.')
- speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(t.replace(/[\[\]]/g,''));v.lang='en-US';v.rate=.88
- let voices=speechSynthesis.getVoices(),english=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang.startsWith('en'))
- if(english)v.voice=english
- else if(voices.length)notify('목록에 영어 음성이 없습니다. 영어 음성 팩을 설치하면 발음이 개선됩니다.')
- v.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))notify('영어 음성 팩 또는 네트워크를 확인하세요.')}
- speechSynthesis.speak(v)
-}
 function readQ(word){let q=question();speak(word?q.key:q.p.replace('___',u.session.result?q.key:'blank').split('→')[0].replace(/^삽입문 /,''))}
 const labels=['본 학습','오답 다시 풀기','응용 훈련','간격 복습','다시 풀기'],modes=['main','retry','transfer','due','repeat'],nums='①②③④⑤'
 function quiz(){
@@ -2664,6 +3233,9 @@ function next(){
  if(needsTest()){s.result.tested=true;return launch([{i:current().i,v:1}],'transfer')}
  while(s){
  if(++s.pos<s.items.length){if(s.mode==="main"&&main().some(r=>r.i===current().i))continue;Object.assign(s,{tries:[],result:null,stage:0,seconds:0,look:false,found:false});restoreDraft();return render()}
+ if(s.originArea!=null||s.mode==='main'&&s.scope!=null&&s.scope!=='all'){
+ const a=s.originArea??s.scope;u.session=null;u.runKey=null;return dayOneResult(a)
+ }
  if(s.mode==="repeat"){u.lastRound=s.round;u.session=null;u.runKey=null;return go("roundResult")}
  s=u.session=u.paused?.pop()||null
  if(s&&!s.result){if(s.mode==='main'&&main().some(r=>r.i===current().i))continue;return render()}
@@ -2672,7 +3244,7 @@ function next(){
 }
 function counts(rs){return traps.map((t,i)=>[t,rs.filter(r=>r.codes.includes(i)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])}
 function breakdown(rs){return areas.map((t,i)=>{let a=rs.filter(r=>bank[r.i].a===i);return '<div class="break"><span>'+t+'</span>'+bar(parseInt(rate(a))||0)+'<b>'+rate(a)+'</b><small>'+a.length+'문항</small></div>'}).join('')}
-function history(rs){
+function historyPanel(rs){
  let m=rs.filter(miss)
  return grid([stat('첫 시도 정답률',rate(rs)),stat('힌트 후 정답률',rate(m,r=>r.ok)),stat('최종 정답률',rate(rs,r=>r.ok)),stat('학습 시간',duration(rs.reduce((x,r)=>x+r.seconds,0)))],'stats')+'<section class="panel"><h2>영역별 첫 시도 정답률</h2>'+breakdown(rs)+'</section><section class="panel"><h2>오답 원인</h2>'+ (counts(rs).map(([t,n])=>'<p>'+t+'　<strong>'+n+'문항</strong> · '+rules[traps.indexOf(t)]+'</p>').join('')||'기록된 오답이 없습니다.')+'</section>'
 }
@@ -2693,15 +3265,15 @@ function review(){
  let rs=main(),pending=u.due.filter(x=>!x.finished).sort((a,b)=>a.day.localeCompare(b.day)),d=pending[0]?.day
  return '<div class="row intro"><h1>맞춤 복습</h1><b>DAY 001 · '+rs.length+' / 100</b></div>'+
  '<section class="panel"><h2>'+ (done()?'오늘의 학습 결과':'학습 중간 기록')+'</h2><div class="actions">'+(u.session?btn('이어서 학습하기',"go('quiz')",'primary'):'')+(!done()&&!u.session?btn('학습 시작하기','start()','primary'):'')+(errors().length?btn('틀린 문제 다시 풀기','drill(0)')+btn('취약점 응용 문제','drill(1)'):'')+(due().length?btn('예정 복습 '+due().length+'개','scheduled()','primary'):'')+'</div><p>'+(d?'다음 복습 · '+d+'　'+pending.filter(x=>x.day===d).map(x=>bank[x.i].key).join(' · '):'예정된 복습이 없습니다.')+'</p><small>오답은 1·3·7·14·30일 뒤 원문과 응용 문제로 복습합니다.</small></section>'+
- (done()?'<section class="panel"><h2>복습 자료 다운로드</h2><div class="actions">'+['통합 PDF','단어장','개념 정리','오답노트','복습 시험지'].map((x,i)=>btn(x,'downloadPDF('+i+')',i?'':'primary')).join('')+'</div></section>':'<p>100문항을 마치면 통합·개별 PDF가 열립니다.</p>')+logicReport()+contextReport()+dailyReport()+history(rs)+library()+(done()?'<section class="panel"><h2>전체 단어장 · 90개</h2>'+glossary.map((_,i)=>vocab(i)).join('')+'</section>':'')+'<section class="panel"><h2>복습 기록</h2>'+ (u.logs.filter(r=>r.mode!=='main').slice().reverse().map(r=>'<p>'+r.day+'　'+labels[modes.indexOf(r.mode)]+' · '+bank[r.i].key+'　'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'오답')+'</p>').join('')||'아직 복습 기록이 없습니다.')+'</section>'
+ (done()?'<section class="panel"><h2>복습 자료 다운로드</h2><div class="actions">'+['통합 PDF','단어장','개념 정리','오답노트','복습 시험지'].map((x,i)=>btn(x,'downloadPDF('+i+')',i?'':'primary')).join('')+'</div></section>':'<p>100문항을 마치면 통합·개별 PDF가 열립니다.</p>')+logicReport()+contextReport()+dailyReport()+historyPanel(rs)+library()+(done()?'<section class="panel"><h2>전체 단어장 · 90개</h2>'+glossary.map((_,i)=>vocab(i)).join('')+'</section>':'')+'<section class="panel"><h2>복습 기록</h2>'+ (u.logs.filter(r=>r.mode!=='main').slice().reverse().map(r=>'<p>'+r.day+'　'+labels[modes.indexOf(r.mode)]+' · '+bank[r.i].key+'　'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'오답')+'</p>').join('')||'아직 복습 기록이 없습니다.')+'</section>'
 }
 function groupKey(day){if(period==='month')return day.slice(0,7);if(period==='week')return plus(day,-((new Date(day+'T12:00').getDay()+6)%7));return day}
 function teacher(){
  let rs=u.logs,days=[...new Set(rs.map(r=>groupKey(r.day)))].sort(),planned=u.due.filter(x=>x.day<=date()),score=u.scores.at(-1).score
  return `<div class="row intro"><h1>교사 리포트</h1><small>이 기기의 학생별 기록</small></div><section class="panel"><div class="actions"><select aria-label="학생 선택" onchange="switchUser(+this.value)">${db.students.map((x,j)=>'<option value="'+j+'" '+(x===u?'selected':'')+'>'+html(x.name)+'</option>').join('')}</select><button onclick="addUser()">＋ 학생 추가</button></div><p>현재 선택한 학생으로 학습합니다. 프로필은 비밀번호 없이 전환됩니다.</p>${grid([stat('실제 활동 시간',duration(total())),stat('힌트 의존도',rate(rs,miss)),stat('기한 도래 복습 이행률',rate(planned,x=>x.finished)),stat('92점 목표',score>=92?'달성':(92-score)+'점 남음')],'stats')}<h2>모의고사 입력 점수</h2><div class="actions"><input aria-label="시험일" type="date" id="day" value="${date()}"><input type="number" min="0" max="100" placeholder="점수" id="score">${btn('기록 추가','addScore()')}</div>${u.scores.map(x=>'<div class="break"><span>'+x.day+'</span>'+bar(x.score)+'<b>'+x.score+'점</b></div>').join('')}<small>학습 정답률은 모의고사 점수로 환산하지 않습니다.</small></section>
- <section class="panel"><h2>기간별 성장 · 첫 시도</h2><div class="actions">${['일별','주별','월별'].map((x,j)=>btn(x,"period='"+['day','week','month'][j]+"';render()",period===['day','week','month'][j]?'primary':'')).join('')}<select aria-label="성장 영역" onchange="chart=+this.value;render()">${['전체 영역',...areas].map((x,j)=>'<option value="'+j+'" '+(chart===j?'selected':'')+'>'+x+'</option>').join('')}</select></div>${days.map(d=>{let a=rs.filter(r=>groupKey(r.day)===d&&(!chart||bank[r.i].a===chart-1));return '<div class="break"><span>'+d+'</span>'+bar(parseInt(rate(a))||0)+'<b>'+rate(a)+'</b><small>'+a.length+'문항</small></div>'}).join('')||'<p>풀이 후 그래프가 표시됩니다.</p>'}<small>본 학습과 복습을 포함합니다. 주별 표시는 월요일 기준입니다.</small></section>`+readingReport()+logicReport()+contextReport()+dailyReport()+history(rs)+library()
+ <section class="panel"><h2>기간별 성장 · 첫 시도</h2><div class="actions">${['일별','주별','월별'].map((x,j)=>btn(x,"period='"+['day','week','month'][j]+"';render()",period===['day','week','month'][j]?'primary':'')).join('')}<select aria-label="성장 영역" onchange="chart=+this.value;render()">${['전체 영역',...areas].map((x,j)=>'<option value="'+j+'" '+(chart===j?'selected':'')+'>'+x+'</option>').join('')}</select></div>${days.map(d=>{let a=rs.filter(r=>groupKey(r.day)===d&&(!chart||bank[r.i].a===chart-1));return '<div class="break"><span>'+d+'</span>'+bar(parseInt(rate(a))||0)+'<b>'+rate(a)+'</b><small>'+a.length+'문항</small></div>'}).join('')||'<p>풀이 후 그래프가 표시됩니다.</p>'}<small>본 학습과 복습을 포함합니다. 주별 표시는 월요일 기준입니다.</small></section>`+readingReport()+logicReport()+contextReport()+dailyReport()+historyPanel(rs)+library()
 }
-function switchUser(j){u=db.students[db.current=j];go('teacher')}
+function switchUser(j){u=db.students[db.current=j];u.selectedDay=1;go('teacher')}
 function addUser(){let name=prompt('학생 이름')?.trim().slice(0,20);if(!name)return
  if(db.students.some(x=>x.name===name))return notify('이미 등록된 이름입니다.')
  let n=prompt('시작 모의고사 점수 (0~100)');if(!n?.trim()||!Number.isInteger(+n)||+n<0||+n>100)return notify('학생 등록을 취소했습니다.')
@@ -2729,11 +3301,11 @@ function encodePages(pages){
  return new Blob(chunks,{type:'application/pdf'})
 }
 async function downloadPDF(part,d=1){
- if(d===1?!done():areas.some((_,a)=>sectionCount(d,a)<10))return
+ const records=new Map(sheet(d));if(!records.size)return
  notify('PDF를 만들고 있습니다.')
  try{
  const canvas=document.createElement('canvas');canvas.width=1588;canvas.height=2246
- const ctx=canvas.getContext('2d'),pages=[],rs=main(),wrong=errors(),day=d===1?rs.at(-1).day:areas.flatMap((_,a)=>sectionRecords(d,a)).map(r=>r.day).sort().at(-1),name=u.name
+ const ctx=canvas.getContext('2d'),pages=[],day=date(),name=u.name
  ctx.scale(2,2)
  let title='',y=0
  const font=(n,b=false)=>ctx.font=(b?'bold ':'')+n+'px "Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif'
@@ -2749,45 +3321,41 @@ async function downloadPDF(part,d=1){
  function block(label,rows,space=0,n=15){
  let ls=rows.flatMap(t=>wrap(t,n,false)),h=n+7
  if(y+36+ls.length*h+space>1040&&y>120)page()
- line(label,28,17,true,'#076552')
+ for(const row of wrap(label,17,true))line(row,28,17,true,'#076552')
  for(let t of ls){if(y>1035)page();line(t,h,n)}
  y+=space+8;ctx.fillStyle='#cfdbd6';ctx.fillRect(54,y-10,686,1);y+=17
  }
- if(d>1)dailyPages(d,part,page,block)
- else{
- if(!part){
- page('01   오늘의 학습 결과')
- block(name+'   /   DAY 001   /   '+day,['첫 시도 '+rate(rs)+'     힌트 후 '+rate(wrong,r=>r.ok)+'     최종 '+rate(rs,r=>r.ok)+'     본 학습 '+duration(rs.reduce((n,r)=>n+r.seconds,0))])
- let by=areas.map((t,i)=>rs.filter(r=>bank[r.i].a===i))
- block('영역별 결과    /    첫 시도 · 최종',areas.map((t,i)=>pad(i+1)+'    '+t+'     '+rate(by[i])+'   /   '+rate(by[i],r=>r.ok)))
- block('취약 영역',by.map((a,i)=>[areas[i],a.filter(miss).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t,n])=>t+'    첫 시도 오답 '+n+'개').concat(wrong.length?[]:['첫 시도 오답 없음']))
- block('오답 유형별 문항 수',counts(rs).map(([t,n])=>t+'  '+n+'   '+rules[traps.indexOf(t)]).concat(wrong.length?[]:['없음']))
- }
- if(!part||part===1){
- page('02   오늘의 단어장     /     ★ 첫 시도 오답')
- glossary.forEach((w,i)=>block((wrong.some(r=>r.i===(i<20?i:i+10))?'★ ':'')+w[0]+'    /'+w[1]+'/    '+w[2]+' · '+w[3],['문맥 뜻   '+w[4],w[9].replace('___',w[0]),w[10],'구별   '+w.slice(5,9).filter(Boolean).join('  ·  ')]))
- }
- if(!part||part===2){
- page('03   핵심 개념')
- concepts.forEach((c,i)=>block(pad(i+1)+'   '+c[0]+'    /    '+c[1]+' = '+c[2],[c[4],models[i],'선택지 판단    '+cues[i]+'    /    '+grounds[i]]))
- }
- if(!part||part===3){
- page('04   개인 맞춤 오답노트')
- if(!wrong.length)block('첫 시도 전 문항 정답',['틀린 문제가 없습니다.'])
- for(let r of wrong){let q=bank[r.i]
- block('Q'+(r.i+1)+'   '+areas[q.a]+'    /    '+q.key,[q.prompt,q.p,'내 오답   '+r.tries.filter(j=>j!==q.correct).map(j=>nums[j]+' '+q.opts[j][0]).join(' / '),'원인   '+[...new Set(r.codes.map(c=>traps[c]))].join(' · '),'정답   '+nums[q.correct]+'    근거   '+q.why,...q.opts.map(([t,c,reason],j)=>nums[j]+' '+t+'    '+(c<0?'정답':reason)),'다시 풀기     답 ______      근거를 내 말로 적어 보세요.'],55,14)
- if(pages.length%5===0)await new Promise(r=>setTimeout(r,0))}
- }
- if(!part||part===4){
- let ids=[...new Set(wrong.map(r=>r.i<20?r.i:20+r.i%10))],test=(ids.length?ids:[0,1,11,21,26]).map(i=>make(i,2))
- page('05   복습 시험지')
- test.forEach((q,i)=>block((i+1)+'.  '+q.prompt,[q.p,q.opts.map(([t],j)=>nums[j]+' '+t).join('     '),'답 ______     판단 근거 __________________________________________'],14))
- page('05   복습 시험지   /   정답과 해설')
- test.forEach((q,i)=>block((i+1)+'.   '+nums[q.correct]+'  '+q.opts[q.correct][0],[q.why,...q.opts.map(([t,c,reason],j)=>c<0?'':nums[j]+' '+t+' · '+reason)],0,13))
- if(test.length>3){page('05   정답과 해설   /   최종 확인');test.forEach((q,i)=>{let lines=wrap((i+1)+'. '+nums[q.correct]+' '+q.opts[q.correct][0]+'   ·   '+q.why,13,false);if(y+lines.length*17>1040)page();lines.forEach(t=>line(t,17,13));y+=6})}
- }
- }
- save();let url=URL.createObjectURL(encodePages(pages)),a=document.createElement('a');a.href=url;a.download='ENGLISH92_'+dayName(d).replace(' ','')+'_'+['통합','단어장','개념','오답','시험'][part]+'_'+day+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);notify('PDF 생성 완료 · '+pages.length+'쪽')
+ await workbook(records,d,part,page,block)
+ save();let url=URL.createObjectURL(encodePages(pages)),a=document.createElement('a');a.href=url;a.download='ENGLISH92_'+dayName(d).replace(' ','')+'_'+['통합','단어장','개념','오답','시험'][part]+'_'+day+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notify('PDF 생성 완료 · '+pages.length+'쪽')
  }catch(e){notify('PDF 생성 오류 · '+e.message);console.error(e)}
+}
+
+async function workbook(records,d,part,page,block){
+ const ids=[...records.keys()].sort((a,b)=>a-b),wrong=ids.filter(i=>records.get(i).missed)
+ const title=id=>areas[Math.floor(id/10)]+'   '+(id%10+1)+'번'
+ if(!part){
+ page(dayName(d)+'   오늘 배운 내용')
+ block(date()+'   /   '+ids.length+'문항 학습',['틀린 적이 있는 문제 '+wrong.length+'개   ·   ★ 오답 표시'])
+ block('영역별 학습 문항과 오답',areas.map((t,a)=>t+'    '+ids.filter(i=>Math.floor(i/10)===a).length+'문항   /   오답 '+wrong.filter(i=>Math.floor(i/10)===a).length+'개'))
+ }
+ const selected=part===1?ids.filter(i=>i<20):part===2?ids.filter(i=>i>=20):part>=3?wrong:ids
+ if(part===4){
+ page('오답 복습 시험지')
+ for(const id of selected){
+ const q=exercise(d,id)
+ block(title(id),[q.prompt,...q.lines,...q.options.map((x,j)=>nums[j]+' '+x.text),'내 답 ______    이유 ____________________________________'],15,14)
+ }
+ }
+ let group=-1
+ for(const id of selected){
+ const a=Math.floor(id/10),q=exercise(d,id),r=records.get(id)
+ if(group!==a){group=a;page((part===4?'정답과 해설   ':part===3?'오답노트   ':'')+pad(a+1)+'   '+areas[a])}
+ const rows=[q.prompt,...q.parts.flatMap(([s,k])=>k?[s,k]:[s]),'내 선택 '+nums[r.choice]+'     정답 '+nums[q.correct]+' '+q.options[q.correct].text]
+ if(d===1&&id<20){const w=words[id];rows.push(w[0]+'   /'+w[1]+'/   '+w[2]+'   '+w[3]+'   ·   '+w[4],w[11].replace('___',w[0]),w[12])}
+ if(a>=2)rows.push(d===1?focus[a]:q.tip)
+ rows.push(...q.options.map((x,i)=>(i===q.correct?'[정답] ':'')+nums[i]+' '+x.text+'   /   '+x.why))
+ block((r.missed?'★ ':'')+title(id),rows,6,14)
+ if(id%4===0)await new Promise(resolve=>setTimeout(resolve,0))
+ }
 }
 </script></body></html>

@@ -1,19 +1,22 @@
 const $=s=>document.getElementById(s),html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pad=n=>String(n).padStart(2,'0'),date=(d=new Date)=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),plus=(d,n)=>{let x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return date(x)}
 const fresh=(name,score)=>({id:crypto.randomUUID(),name,role:'student',scores:[{day:date(),score}],logs:[],session:null,due:[],seconds:{},page:'home'})
-const storage={read(){return JSON.parse(localStorage.getItem('english92.v1')||'null')||{version:1,current:0,students:[fresh('나',60)]}},write(){try{localStorage.setItem('english92.v1',JSON.stringify(db))}catch{notify('저장 공간을 확인하세요. 현재 진행 상황을 저장하지 못했습니다.')}}}
+const storage={read(){return JSON.parse(localStorage.getItem('english92.v1')||'null')||{version:1,current:0,students:[fresh('나',60)]}},write(){try{localStorage.setItem("english92.v1",JSON.stringify({...db,students:db.students.map(x=>({...x,page:"home",selectedDay:1}))}))}catch{notify("프로필 저장 공간을 확인하세요.")}}}
 let db=storage.read(),u=db.students[db.current],noticeTimer,period='day',chart=0
+u.page='home';u.selectedDay=1;
 function notify(t){$('notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',4000)}
 const main=()=>u.logs.filter(r=>r.mode==='main'),miss=r=>r.first!==true,errors=()=>main().filter(miss),done=()=>main().length===100,rate=(rs,f=r=>r.first)=>rs.length?Math.round(rs.filter(f).length*100/rs.length)+'%':'—',duration=t=>Math.floor(t/60)+'분 '+pad(t%60)+'초',total=()=>Object.values(u.seconds).reduce((a,b)=>a+b,0),due=()=>u.due.filter(x=>!x.finished&&x.day<=date()).sort((a,b)=>a.day.localeCompare(b.day))
 const btn=(label,doit,cl='')=>'<button class="'+cl+'" onclick="'+doit+'">'+label+'</button>',bar=n=>'<div class="track"><i style="width:'+n+'%"></i></div>',grid=(list,cl='')=>'<div class="grid '+cl+'">'+list.join('')+'</div>',stat=(l,v)=>'<div class="stat"><small>'+l+'</small><b>'+v+'</b></div>'
 const drawings=['M4 5h6l3 3h7v12H4z M8 16l2-5 2 5m-3-2h2m4-2h2m-2 3h2','M10 17a7 7 0 1 0 0-14 7 7 0 1 0 0 14m5-2 6 6M7 9h6m-6 3h4','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M12 2l10 6-10 6L2 8z M2 12l10 6 10-6M2 16l10 6 10-6','M3 8h17l-4-4M21 16H4l4 4','M5 3h14v18H5z M9 8h6m-6 4 6 5m0-5-6 5','M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z','M3 4h18l-7 9v6l-4 2v-8z','M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4','M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-6']
 function icon(i){return '<span class="icon c'+i%5+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+drawings[i]+'"/></svg></span>'}
-function go(page){if(playing)playing.stop();u.page=page;render()}
+function go(page){syncBack(page);if(page==='quiz')u.selectedDay=1;stopReading();if(page!=="practice")run=null;u.page=page;render()}
 function render(){
+
  storage.write()
- $('nav').innerHTML=['오늘의 학습','맞춤 복습','교사 리포트'].map((s,i)=>{let p=['home','review','teacher'][i];return btn(s,"go('"+p+"')",u.page===p||(!i&&['quiz','dailyWords','dailyContext','dailyLogic'].includes(u.page))?'active':'')}).join('')
+ $('nav').innerHTML=['오늘의 학습','맞춤 복습','교사 리포트'].map((s,i)=>{let p=['home','review','teacher'][i];return btn(s,"go('"+p+"')",u.page===p||(!i&&['practice','dailyWords','dailyContext','dailyLogic'].includes(u.page))?'active':'')}).join('')
  $('user').innerHTML='<b>'+html(u.name[0])+'</b> '+html(u.name)+' ▾'
- $('app').innerHTML=({home,quiz,review,teacher,dailyWords,dailyContext,dailyLogic,roundResult}[u.page])()
+ $('app').innerHTML=({home:todayHome,practice:practiceView,review:reviewOnly,teacher}[u.page])()
  window.scrollTo(0,0)
+ if(activeLesson()&&document.querySelector('.quiz .choice.bad')&&!document.querySelector('.quiz .next'))document.querySelector('.quiz aside')?.scrollIntoView({block:'nearest'})
 }
 function launch(items,mode){
  if(!items.length)return
@@ -34,16 +37,6 @@ for(let type of ['pointerdown','keydown','scroll','touchstart'])addEventListener
 setInterval(()=>{if(document.hidden||u.page!=='quiz'||Date.now()-awake>90000)return
  u.seconds[date()]=(u.seconds[date()]||0)+1;u.session.seconds++;if($('clock'))$('clock').textContent=duration(u.session.seconds);storage.write()
 },1000)
-function speak(t){
- try{if(offlineVoice(t))return}catch(e){console.warn(e)}
- if(!window.speechSynthesis)return notify('브라우저에서 음성을 지원하지 않습니다.')
- speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(t.replace(/[\[\]]/g,''));v.lang='en-US';v.rate=.88
- let voices=speechSynthesis.getVoices(),english=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang.startsWith('en'))
- if(english)v.voice=english
- else if(voices.length)notify('목록에 영어 음성이 없습니다. 영어 음성 팩을 설치하면 발음이 개선됩니다.')
- v.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))notify('영어 음성 팩 또는 네트워크를 확인하세요.')}
- speechSynthesis.speak(v)
-}
 function readQ(word){let q=question();speak(word?q.key:q.p.replace('___',u.session.result?q.key:'blank').split('→')[0].replace(/^삽입문 /,''))}
 const labels=['본 학습','오답 다시 풀기','응용 훈련','간격 복습','다시 풀기'],modes=['main','retry','transfer','due','repeat'],nums='①②③④⑤'
 function quiz(){
@@ -87,6 +80,9 @@ function next(){
  if(needsTest()){s.result.tested=true;return launch([{i:current().i,v:1}],'transfer')}
  while(s){
  if(++s.pos<s.items.length){if(s.mode==="main"&&main().some(r=>r.i===current().i))continue;Object.assign(s,{tries:[],result:null,stage:0,seconds:0,look:false,found:false});restoreDraft();return render()}
+ if(s.originArea!=null||s.mode==='main'&&s.scope!=null&&s.scope!=='all'){
+ const a=s.originArea??s.scope;u.session=null;u.runKey=null;return dayOneResult(a)
+ }
  if(s.mode==="repeat"){u.lastRound=s.round;u.session=null;u.runKey=null;return go("roundResult")}
  s=u.session=u.paused?.pop()||null
  if(s&&!s.result){if(s.mode==='main'&&main().some(r=>r.i===current().i))continue;return render()}
@@ -95,7 +91,7 @@ function next(){
 }
 function counts(rs){return traps.map((t,i)=>[t,rs.filter(r=>r.codes.includes(i)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])}
 function breakdown(rs){return areas.map((t,i)=>{let a=rs.filter(r=>bank[r.i].a===i);return '<div class="break"><span>'+t+'</span>'+bar(parseInt(rate(a))||0)+'<b>'+rate(a)+'</b><small>'+a.length+'문항</small></div>'}).join('')}
-function history(rs){
+function historyPanel(rs){
  let m=rs.filter(miss)
  return grid([stat('첫 시도 정답률',rate(rs)),stat('힌트 후 정답률',rate(m,r=>r.ok)),stat('최종 정답률',rate(rs,r=>r.ok)),stat('학습 시간',duration(rs.reduce((x,r)=>x+r.seconds,0)))],'stats')+'<section class="panel"><h2>영역별 첫 시도 정답률</h2>'+breakdown(rs)+'</section><section class="panel"><h2>오답 원인</h2>'+ (counts(rs).map(([t,n])=>'<p>'+t+'　<strong>'+n+'문항</strong> · '+rules[traps.indexOf(t)]+'</p>').join('')||'기록된 오답이 없습니다.')+'</section>'
 }
@@ -116,15 +112,15 @@ function review(){
  let rs=main(),pending=u.due.filter(x=>!x.finished).sort((a,b)=>a.day.localeCompare(b.day)),d=pending[0]?.day
  return '<div class="row intro"><h1>맞춤 복습</h1><b>DAY 001 · '+rs.length+' / 100</b></div>'+
  '<section class="panel"><h2>'+ (done()?'오늘의 학습 결과':'학습 중간 기록')+'</h2><div class="actions">'+(u.session?btn('이어서 학습하기',"go('quiz')",'primary'):'')+(!done()&&!u.session?btn('학습 시작하기','start()','primary'):'')+(errors().length?btn('틀린 문제 다시 풀기','drill(0)')+btn('취약점 응용 문제','drill(1)'):'')+(due().length?btn('예정 복습 '+due().length+'개','scheduled()','primary'):'')+'</div><p>'+(d?'다음 복습 · '+d+'　'+pending.filter(x=>x.day===d).map(x=>bank[x.i].key).join(' · '):'예정된 복습이 없습니다.')+'</p><small>오답은 1·3·7·14·30일 뒤 원문과 응용 문제로 복습합니다.</small></section>'+
- (done()?'<section class="panel"><h2>복습 자료 다운로드</h2><div class="actions">'+['통합 PDF','단어장','개념 정리','오답노트','복습 시험지'].map((x,i)=>btn(x,'downloadPDF('+i+')',i?'':'primary')).join('')+'</div></section>':'<p>100문항을 마치면 통합·개별 PDF가 열립니다.</p>')+logicReport()+contextReport()+dailyReport()+history(rs)+library()+(done()?'<section class="panel"><h2>전체 단어장 · 90개</h2>'+glossary.map((_,i)=>vocab(i)).join('')+'</section>':'')+'<section class="panel"><h2>복습 기록</h2>'+ (u.logs.filter(r=>r.mode!=='main').slice().reverse().map(r=>'<p>'+r.day+'　'+labels[modes.indexOf(r.mode)]+' · '+bank[r.i].key+'　'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'오답')+'</p>').join('')||'아직 복습 기록이 없습니다.')+'</section>'
+ (done()?'<section class="panel"><h2>복습 자료 다운로드</h2><div class="actions">'+['통합 PDF','단어장','개념 정리','오답노트','복습 시험지'].map((x,i)=>btn(x,'downloadPDF('+i+')',i?'':'primary')).join('')+'</div></section>':'<p>100문항을 마치면 통합·개별 PDF가 열립니다.</p>')+logicReport()+contextReport()+dailyReport()+historyPanel(rs)+library()+(done()?'<section class="panel"><h2>전체 단어장 · 90개</h2>'+glossary.map((_,i)=>vocab(i)).join('')+'</section>':'')+'<section class="panel"><h2>복습 기록</h2>'+ (u.logs.filter(r=>r.mode!=='main').slice().reverse().map(r=>'<p>'+r.day+'　'+labels[modes.indexOf(r.mode)]+' · '+bank[r.i].key+'　'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'오답')+'</p>').join('')||'아직 복습 기록이 없습니다.')+'</section>'
 }
 function groupKey(day){if(period==='month')return day.slice(0,7);if(period==='week')return plus(day,-((new Date(day+'T12:00').getDay()+6)%7));return day}
 function teacher(){
  let rs=u.logs,days=[...new Set(rs.map(r=>groupKey(r.day)))].sort(),planned=u.due.filter(x=>x.day<=date()),score=u.scores.at(-1).score
  return `<div class="row intro"><h1>교사 리포트</h1><small>이 기기의 학생별 기록</small></div><section class="panel"><div class="actions"><select aria-label="학생 선택" onchange="switchUser(+this.value)">${db.students.map((x,j)=>'<option value="'+j+'" '+(x===u?'selected':'')+'>'+html(x.name)+'</option>').join('')}</select><button onclick="addUser()">＋ 학생 추가</button></div><p>현재 선택한 학생으로 학습합니다. 프로필은 비밀번호 없이 전환됩니다.</p>${grid([stat('실제 활동 시간',duration(total())),stat('힌트 의존도',rate(rs,miss)),stat('기한 도래 복습 이행률',rate(planned,x=>x.finished)),stat('92점 목표',score>=92?'달성':(92-score)+'점 남음')],'stats')}<h2>모의고사 입력 점수</h2><div class="actions"><input aria-label="시험일" type="date" id="day" value="${date()}"><input type="number" min="0" max="100" placeholder="점수" id="score">${btn('기록 추가','addScore()')}</div>${u.scores.map(x=>'<div class="break"><span>'+x.day+'</span>'+bar(x.score)+'<b>'+x.score+'점</b></div>').join('')}<small>학습 정답률은 모의고사 점수로 환산하지 않습니다.</small></section>
- <section class="panel"><h2>기간별 성장 · 첫 시도</h2><div class="actions">${['일별','주별','월별'].map((x,j)=>btn(x,"period='"+['day','week','month'][j]+"';render()",period===['day','week','month'][j]?'primary':'')).join('')}<select aria-label="성장 영역" onchange="chart=+this.value;render()">${['전체 영역',...areas].map((x,j)=>'<option value="'+j+'" '+(chart===j?'selected':'')+'>'+x+'</option>').join('')}</select></div>${days.map(d=>{let a=rs.filter(r=>groupKey(r.day)===d&&(!chart||bank[r.i].a===chart-1));return '<div class="break"><span>'+d+'</span>'+bar(parseInt(rate(a))||0)+'<b>'+rate(a)+'</b><small>'+a.length+'문항</small></div>'}).join('')||'<p>풀이 후 그래프가 표시됩니다.</p>'}<small>본 학습과 복습을 포함합니다. 주별 표시는 월요일 기준입니다.</small></section>`+readingReport()+logicReport()+contextReport()+dailyReport()+history(rs)+library()
+ <section class="panel"><h2>기간별 성장 · 첫 시도</h2><div class="actions">${['일별','주별','월별'].map((x,j)=>btn(x,"period='"+['day','week','month'][j]+"';render()",period===['day','week','month'][j]?'primary':'')).join('')}<select aria-label="성장 영역" onchange="chart=+this.value;render()">${['전체 영역',...areas].map((x,j)=>'<option value="'+j+'" '+(chart===j?'selected':'')+'>'+x+'</option>').join('')}</select></div>${days.map(d=>{let a=rs.filter(r=>groupKey(r.day)===d&&(!chart||bank[r.i].a===chart-1));return '<div class="break"><span>'+d+'</span>'+bar(parseInt(rate(a))||0)+'<b>'+rate(a)+'</b><small>'+a.length+'문항</small></div>'}).join('')||'<p>풀이 후 그래프가 표시됩니다.</p>'}<small>본 학습과 복습을 포함합니다. 주별 표시는 월요일 기준입니다.</small></section>`+readingReport()+logicReport()+contextReport()+dailyReport()+historyPanel(rs)+library()
 }
-function switchUser(j){u=db.students[db.current=j];go('teacher')}
+function switchUser(j){u=db.students[db.current=j];u.selectedDay=1;go('teacher')}
 function addUser(){let name=prompt('학생 이름')?.trim().slice(0,20);if(!name)return
  if(db.students.some(x=>x.name===name))return notify('이미 등록된 이름입니다.')
  let n=prompt('시작 모의고사 점수 (0~100)');if(!n?.trim()||!Number.isInteger(+n)||+n<0||+n>100)return notify('학생 등록을 취소했습니다.')
@@ -132,6 +128,8 @@ function addUser(){let name=prompt('학생 이름')?.trim().slice(0,20);if(!name
 function addScore(){let n=$('score').value,d=$('day').value;if(!n||!d||!Number.isInteger(+n)||+n<0||+n>100)return notify('시험일과 0~100 사이 정수 점수를 입력하세요.')
  u.scores.push({day:d,score:+n});u.scores.sort((a,b)=>a.day.localeCompare(b.day));render()}
 render()
+
+
 
 
 

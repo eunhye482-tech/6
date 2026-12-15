@@ -1,6 +1,6 @@
 const fs=require('node:fs')
 const read=f=>fs.readFileSync(f,'utf8').trim()
-const css=read('style.css').replace('land.svg','data:image/svg+xml;base64,'+fs.readFileSync('land.svg').toString('base64'))
+const css=read('style.css').replaceAll('land.svg','data:image/svg+xml;base64,'+fs.readFileSync('land.svg').toString('base64'))
 const file=read('english92.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>').replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>\n'+read(f)+'\n</script>')
 fs.mkdirSync('dist',{recursive:true})
 fs.writeFileSync('dist/ENGLISH92.html',file)
@@ -15,3 +15,4 @@ for(const [i,items] of plans.entries()){
 }
 if(new Set(rows.slice(1).map(r=>r[2])).size!==500)throw Error('duplicate')
 fs.writeFileSync('dist/DAY001-050.csv','\ufeff'+rows.map(r=>r.join(',')).join('\r\n'))
+

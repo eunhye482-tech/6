@@ -71,7 +71,7 @@ function dailyLogic(){
  }
  return head+'<section class="panel quiz"><div class="row"><strong>'+logicLabels[s.kind]+'　'+(i+1)+' / '+n+'</strong><small>'+q.name+'</small></div>'+(s.area>2?btn('▷ 지문 듣기','speak(lQuestion().lines.filter(t=>!t.startsWith(\'선택지\')).join(\' \'))'):'')+'<h2>'+q.prompt+'</h2><div class="passage '+(s.area>2?'reading':'kor')+'">'+q.lines.map((l,j)=>r&&j===q.key?'<u>'+l+'</u>':l).join(' ')+'</div>'+hint+
  q.options.map(({text,why,code},j)=>'<button class="choice '+(r&&j===q.correct?'good':s.wrong.includes(j)?'bad':'')+'" '+(r||s.wrong.includes(j)||s.stage===4&&!found?'disabled':'')+' onclick="logicSelect('+j+')"><b>'+nums[j]+'</b> '+text+(r?'<small>'+(j===q.correct?'정답 근거':traps[code])+' · '+why+'</small>':'')+'</button>').join('')+
- (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+'　'+ (q.skill||logicSkills[q.k])+'</strong><p>'+q.options[q.correct].why+'</p>'+(r.wrong.length?'처음 고른 '+nums[r.wrong[0]]+' · '+q.options[r.wrong[0]].why:'')+'</aside>'+btn(i+1===n?'결과 보기 →':'다음 문항 →','logicNext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 보기':'다음 힌트 보기','logicHint()'):'<small>글에서 확인할 수 있는 범위와 선택지의 범위를 비교하세요.</small>')+'</section>'
+ (r?'<aside><strong>'+(r.first?'첫 시도 정답':r.ok?'힌트 후 정답':'5단계 · 해설 확인')+'　'+nums[q.correct]+'　'+ (q.skill||logicSkills[q.k])+'</strong><p>'+q.options[q.correct].why+'</p>'+(r.wrong.length?'처음 고른 '+nums[r.wrong[0]]+' · '+q.options[r.wrong[0]].why:'')+'</aside>'+btn(stepLabel(s.area??2,i+1===n),'logicNext()','primary next'):s.stage?btn(s.stage===4?'정답과 해설 보기':'다음 힌트 보기','logicHint()'):'<small>글에서 확인할 수 있는 범위와 선택지의 범위를 비교하세요.</small>')+'</section>'
 }
 function logicDetails(s){
  return s.records.map((r,i)=>{
@@ -82,7 +82,7 @@ function logicDetails(s){
 function logicResult(s){
  let rs=s.records,m=rs.filter(miss),base=s.area>2?regularRun(s.day,s.area):logicBase(s.day)
  return '<section class="panel quiz"><strong>'+logicLabels[s.kind]+' · '+rs.length+'문항 완료</strong><h2>첫 시도 '+rate(rs)+'　최종 '+rate(rs,r=>r.ok)+'</h2><p>힌트 후 정답률 '+rate(m,r=>r.ok)+'　·　'+duration(s.seconds)+'</p>'+(base&&base!==s?'<p>최초 학습 첫 시도 '+rate(base.records)+'</p>':'')+
- '<div class="actions">'+(m.length?btn('오답 다시 풀기',"logicRedo('retry')")+btn('6단계 · 다른 지문으로 재평가',"logicRedo('transfer')",'primary'):'')+btn('10문항 다시 풀기',"openLogic("+s.day+",'repeat',undefined,"+(s.area??2)+")")+(s.day<50?btn('다음 날 →','openLogic('+(s.day+1)+',undefined,undefined,'+(s.area??2)+')'):'')+'</div>'+(m.length?'<p>재평가는 다른 학습일에서 같은 논리 유형의 문제를 가져옵니다. 해당 날짜의 진도는 바뀌지 않습니다.</p>':'')+'<h2>선택지 판단 기록</h2>'+logicDetails(s)+'</section>'
+ '<div class="actions">'+(m.length?btn('오답 다시 풀기',"logicRedo('retry')")+btn('6단계 · 다른 지문으로 재평가',"logicRedo('transfer')",'primary'):'')+btn('10문항 다시 풀기',"openLogic("+s.day+",'repeat',undefined,"+(s.area??2)+")")+nextAction(s.day,s.area??2)+'</div>'+(m.length?'<p>재평가는 다른 학습일에서 같은 논리 유형의 문제를 가져옵니다. 해당 날짜의 진도는 바뀌지 않습니다.</p>':'')+'<h2>선택지 판단 기록</h2>'+logicDetails(s)+'</section>'
 }
 function logicReport(){
  let entries=[...(u.logicHistory||[]),...Object.values(u.logicDays||{})]
